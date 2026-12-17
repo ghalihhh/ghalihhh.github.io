@@ -1,0 +1,3518 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f2930" id="themeColorMeta">
+<meta name="description" content="ELTA English Hub — An open-access interactive English learning portal with organized spaces for Elementary School, Junior High School, and everyday practice.">
+<meta property="og:title" content="ELTA English Hub | Open-Access Learning Portal">
+<meta property="og:description" content="Pick your school or level to explore interactive English lessons, vocabulary audio, grammar practice, role plays, and games — no login required.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ghalihhh.github.io/">
+<title>ELTA English Hub | Open-Access Learning Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+  try {
+    const savedTheme = localStorage.getItem('elta_hub_theme_v1');
+    if (savedTheme === 'dark' || savedTheme === 'light') {
+      document.documentElement.dataset.theme = savedTheme;
+      const m = document.getElementById('themeColorMeta');
+      if (m) m.content = savedTheme === 'dark' ? '#0c171b' : '#0f2930';
+    }
+  } catch (e) {}
+</script>
+<style>
+:root{
+  --bg:#f4f7f6;
+  --surface:#ffffff;
+  --surface-alt:#f7faf9;
+  --surface-muted:#edf2f0;
+  --sidebar:#0f2930;
+  --sidebar-elev:#15353e;
+  --sidebar-hover:#1b424c;
+  --sidebar-active:#21535f;
+  --sidebar-text:#d9ece8;
+  --sidebar-muted:#93b5b2;
+  --ink:#142c33;
+  --ink-soft:#435e66;
+  --ink-muted:#5a727a;
+  --line:#dde6e2;
+  --line-strong:#c4d4cd;
+  --topbar-bg:rgba(255,255,255,.88);
+  --teal:#0a7c76;
+  --teal-dark:#075d59;
+  --teal-soft:#e1f4ef;
+  --teal-ink:#08615c;
+  --sky:#1d6a9f;
+  --sky-dark:#144b73;
+  --sky-soft:#e6f2fa;
+  --sky-ink:#165785;
+  --coral:#c24e33;
+  --coral-dark:#923620;
+  --coral-soft:#fcebe7;
+  --coral-ink:#9a3b24;
+  --gold:#f5be4f;
+  --gold-dark:#d99b1e;
+  --gold-ink:#2c2105;
+  --gold-soft:#fff4d6;
+  --emerald:#157351;
+  --emerald-soft:#e3f5ed;
+  --emerald-line:#bde3d2;
+  --radius:18px;
+  --radius-md:13px;
+  --radius-sm:10px;
+  --shadow-xs:0 1px 2px rgba(15,41,48,.04),0 2px 6px rgba(15,41,48,.03);
+  --shadow-sm:0 4px 12px rgba(15,41,48,.05),0 10px 26px rgba(15,41,48,.05);
+  --shadow-md:0 10px 24px rgba(15,41,48,.08),0 20px 44px rgba(15,41,48,.08);
+  --sidebar-w:268px;
+  --topbar-h:66px;
+  --font-display:"Plus Jakarta Sans",Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+
+[data-theme="dark"]{
+  --bg:#0c171b;
+  --surface:#16262c;
+  --surface-alt:#1b2e35;
+  --surface-muted:#223841;
+  --sidebar:#091316;
+  --sidebar-elev:#102026;
+  --sidebar-hover:#172e36;
+  --sidebar-active:#1f3d47;
+  --ink:#e6f0f0;
+  --ink-soft:#bfd1d5;
+  --ink-muted:#9db4ba;
+  --line:#273e47;
+  --line-strong:#35525d;
+  --topbar-bg:rgba(16,31,37,.88);
+  --teal-soft:rgba(20,155,147,.18);
+  --teal-ink:#74e0d8;
+  --sky-soft:rgba(56,152,224,.18);
+  --sky-ink:#87c7f5;
+  --coral-soft:rgba(224,110,82,.18);
+  --coral-ink:#f6a996;
+  --gold-soft:rgba(245,190,79,.16);
+  --emerald:#6ee3b4;
+  --emerald-soft:rgba(38,166,120,.16);
+  --emerald-line:rgba(82,208,160,.28);
+  --shadow-xs:0 1px 2px rgba(0,0,0,.22);
+  --shadow-sm:0 6px 20px rgba(0,0,0,.32);
+  --shadow-md:0 16px 40px rgba(0,0,0,.44);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  background-image:radial-gradient(ellipse 80% 45% at 65% -12%,rgba(10,124,118,.08),transparent 70%);
+  color:var(--ink);
+  font-family:var(--font-body);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  font-feature-settings:"cv02","cv03","cv04","cv11";
+}
+[data-theme="dark"] body{
+  background-image:radial-gradient(ellipse 80% 45% at 65% -12%,rgba(10,124,118,.18),transparent 70%);
+}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3,h4{
+  font-family:var(--font-display);
+  letter-spacing:-.025em;
+  line-height:1.2;
+}
+.num{font-variant-numeric:tabular-nums}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
+  outline:3px solid #f0a830;
+  outline-offset:2px;
+}
+.icon{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  line-height:0;
+}
+.icon svg{display:block}
+.sr-only{
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+.skip-link{
+  position:fixed;
+  top:-60px;
+  left:12px;
+  z-index:220;
+  background:var(--gold);
+  color:var(--gold-ink);
+  padding:10px 16px;
+  border-radius:10px;
+  font-weight:800;
+  text-decoration:none;
+  transition:top .15s ease;
+}
+.skip-link:focus{top:12px}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+.anim-in{animation:fadeUp .28s cubic-bezier(.22,1,.36,1) both}
+
+/* App Shell */
+.app{display:flex;min-height:100vh}
+
+/* Sidebar */
+.sidebar{
+  position:fixed;
+  inset:0 auto 0 0;
+  width:var(--sidebar-w);
+  background:linear-gradient(180deg,var(--sidebar) 0%,#0b2127 100%);
+  color:var(--sidebar-text);
+  display:flex;
+  flex-direction:column;
+  z-index:90;
+  border-right:1px solid rgba(255,255,255,.07);
+  transition:transform .24s cubic-bezier(.22,1,.36,1);
+}
+.sb-brand{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:14px 16px;
+  min-height:var(--topbar-h);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.sb-brand-link{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  text-decoration:none;
+  min-width:0;
+  padding:2px 0;
+}
+.sb-logo{
+  width:40px;
+  height:40px;
+  border-radius:12px;
+  background:linear-gradient(135deg,#f8cb63 0%,#e9a62d 100%);
+  color:#112930;
+  display:grid;
+  place-items:center;
+  flex:none;
+  box-shadow:0 4px 12px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.45);
+}
+.sb-title{
+  font-family:var(--font-display);
+  font-weight:800;
+  font-size:15.5px;
+  color:#fff;
+  line-height:1.15;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.sb-sub{
+  font-size:10.5px;
+  color:var(--sidebar-muted);
+  font-weight:700;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+  margin-top:2px;
+}
+.sb-close{
+  display:none;
+  border:0;
+  background:rgba(255,255,255,.1);
+  color:#fff;
+  width:34px;
+  height:34px;
+  border-radius:9px;
+  place-items:center;
+}
+.sb-close:hover{background:rgba(255,255,255,.18)}
+
+.sb-scroll{
+  flex:1;
+  overflow-y:auto;
+  padding:16px 12px 22px;
+  scrollbar-width:thin;
+  scrollbar-color:#2a555e transparent;
+}
+.sb-group{margin-bottom:22px}
+.sb-group:last-child{margin-bottom:0}
+.sb-label{
+  font-size:10.5px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.12em;
+  color:var(--sidebar-muted);
+  padding:0 11px 8px;
+}
+.sb-item{
+  width:100%;
+  border:0;
+  background:transparent;
+  color:var(--sidebar-text);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:9px 11px;
+  border-radius:10px;
+  font-size:13.5px;
+  font-weight:600;
+  text-align:left;
+  transition:background .15s,color .15s,transform .12s;
+  margin-bottom:3px;
+  position:relative;
+}
+.sb-item:hover{background:var(--sidebar-hover);color:#fff}
+.sb-item.active{
+  background:var(--sidebar-active);
+  color:#fff;
+  font-weight:700;
+  box-shadow:inset 3px 0 0 var(--gold),0 1px 4px rgba(0,0,0,.18);
+}
+.sb-item-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+  flex:1;
+}
+.sb-ico{
+  width:20px;
+  height:20px;
+  display:grid;
+  place-items:center;
+  color:var(--sidebar-muted);
+  flex:none;
+  transition:color .15s;
+}
+.sb-item:hover .sb-ico,.sb-item.active .sb-ico{color:var(--gold)}
+.sb-dot{
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--dot-color,var(--gold));
+  margin:0 6px 0 5px;
+  box-shadow:0 0 0 3px rgba(255,255,255,.08);
+  flex:none;
+}
+.sb-text{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.sb-count{
+  font-size:11px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+  padding:2px 8px;
+  border-radius:999px;
+  background:rgba(255,255,255,.10);
+  color:#e4f2f0;
+  flex:none;
+}
+.sb-count.soon-pill{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  background:rgba(255,255,255,.07);
+  color:var(--sidebar-muted);
+}
+.sb-count.has-saved{
+  background:rgba(245,190,79,.22);
+  color:var(--gold);
+}
+.sb-item.active .sb-count{
+  background:rgba(245,190,79,.22);
+  color:var(--gold);
+}
+
+.sb-foot{
+  padding:14px 16px 16px;
+  border-top:1px solid rgba(255,255,255,.08);
+  background:rgba(0,0,0,.18);
+}
+.open-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  font-weight:700;
+  color:#bdf4dc;
+  background:rgba(56,193,142,.14);
+  border:1px solid rgba(114,218,179,.26);
+  border-radius:999px;
+  padding:4px 10px;
+  margin-bottom:10px;
+}
+.open-dot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#55e0aa;
+  box-shadow:0 0 0 3px rgba(85,224,170,.2);
+}
+.sb-author{font-size:12.5px;font-weight:700;color:#f3faf9}
+.sb-role{font-size:11px;color:var(--sidebar-muted);margin-top:2px;line-height:1.35}
+
+.sb-backdrop{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(7,20,25,.56);
+  backdrop-filter:blur(3px);
+  z-index:85;
+}
+.sb-backdrop.open{display:block}
+
+/* Main Shell */
+.main-shell{
+  flex:1;
+  margin-left:var(--sidebar-w);
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+/* Topbar */
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:50;
+  height:var(--topbar-h);
+  background:var(--topbar-bg);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:0 28px;
+}
+.tb-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+}
+.menu-btn{
+  display:none;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  place-items:center;
+  flex:none;
+}
+.menu-btn:hover{background:var(--surface-alt)}
+.crumbs{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:13.5px;
+  color:var(--ink-muted);
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.crumbs button{
+  border:0;
+  background:none;
+  padding:3px 5px;
+  border-radius:6px;
+  color:var(--ink-muted);
+  font-weight:600;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  transition:color .14s,background .14s;
+}
+.crumbs button:hover{color:var(--teal-ink);background:var(--teal-soft)}
+.crumbs .sep{opacity:.55;display:inline-flex}
+.crumbs .current{
+  color:var(--ink);
+  font-weight:700;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  padding:0 2px;
+}
+
+.tb-right{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  flex:none;
+}
+.search-wrap{
+  position:relative;
+  width:276px;
+}
+.search-ico{
+  position:absolute;
+  left:12px;
+  top:50%;
+  transform:translateY(-50%);
+  color:var(--ink-muted);
+  pointer-events:none;
+  display:inline-flex;
+}
+.search-input{
+  width:100%;
+  height:39px;
+  padding:0 54px 0 36px;
+  border:1px solid var(--line-strong);
+  border-radius:11px;
+  background:var(--surface-alt);
+  font-size:13.5px;
+  color:var(--ink);
+  transition:border-color .15s,background .15s,box-shadow .15s;
+}
+.search-input::placeholder{color:var(--ink-muted)}
+.search-input::-webkit-search-cancel-button{display:none}
+.search-input:focus{
+  background:var(--surface);
+  border-color:var(--teal);
+  outline:none;
+  box-shadow:0 0 0 3px rgba(10,124,118,.14);
+}
+.search-kbd{
+  position:absolute;
+  right:9px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:10.5px;
+  font-weight:700;
+  color:var(--ink-muted);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:5px;
+  padding:2px 6px;
+  pointer-events:none;
+}
+.search-clear{
+  position:absolute;
+  right:7px;
+  top:50%;
+  transform:translateY(-50%);
+  width:24px;
+  height:24px;
+  border:0;
+  border-radius:6px;
+  background:var(--surface-muted);
+  color:var(--ink-soft);
+  display:none;
+  place-items:center;
+}
+.search-clear.show{display:grid}
+.search-clear:hover{background:var(--line-strong);color:var(--ink)}
+.search-wrap.has-value .search-kbd{display:none}
+
+.tb-icon-btn{
+  width:38px;
+  height:38px;
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink-soft);
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  transition:background .14s,border-color .14s,color .14s;
+  flex:none;
+}
+.tb-icon-btn:hover{background:var(--surface-alt);color:var(--ink);border-color:var(--teal)}
+.access-chip{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+  font-weight:700;
+  color:var(--emerald);
+  background:var(--emerald-soft);
+  border:1px solid var(--emerald-line);
+  padding:7px 12px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+
+/* Content */
+.content{
+  flex:1;
+  width:100%;
+  max-width:1260px;
+  margin:0 auto;
+  padding:26px 28px 56px;
+}
+
+/* Buttons */
+.btn{
+  border:0;
+  border-radius:11px;
+  padding:9px 16px;
+  font-size:13.5px;
+  font-weight:700;
+  min-height:40px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  text-decoration:none;
+  transition:transform .14s,background .15s,border-color .15s,filter .15s,box-shadow .15s;
+  white-space:nowrap;
+}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(0)}
+.btn:disabled{opacity:.52;cursor:not-allowed;transform:none}
+.btn.primary{
+  background:var(--accent,var(--teal));
+  color:#fff;
+  box-shadow:0 2px 6px rgba(15,41,48,.12);
+}
+.btn.primary:hover:not(:disabled){
+  background:var(--accent-dark,var(--teal-dark));
+  box-shadow:0 4px 12px rgba(15,41,48,.18);
+}
+.btn.gold{
+  background:var(--gold);
+  color:var(--gold-ink);
+  box-shadow:0 3px 10px rgba(0,0,0,.18);
+}
+.btn.gold:hover:not(:disabled){background:#f8ca68}
+.btn.glass{
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.26);
+  backdrop-filter:blur(4px);
+}
+.btn.glass:hover{background:rgba(255,255,255,.22)}
+.btn.outline{
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line-strong);
+}
+.btn.outline:hover:not(:disabled){background:var(--surface-alt);border-color:var(--teal)}
+.btn.soft{
+  background:var(--accent-soft,var(--teal-soft));
+  color:var(--accent-ink,var(--teal-ink));
+}
+.btn.soft:hover{filter:brightness(.96)}
+.btn.small{padding:7px 12px;min-height:35px;font-size:12.5px;border-radius:9px}
+.btn .btn-arrow{transition:transform .16s ease}
+.btn:hover:not(:disabled) .btn-arrow{transform:translateX(2px)}
+
+.icon-btn{
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink-soft);
+  width:35px;
+  height:35px;
+  border-radius:9px;
+  display:inline-grid;
+  place-items:center;
+  transition:background .13s,border-color .13s,color .13s,transform .12s;
+  flex:none;
+}
+.icon-btn:hover{background:var(--surface-alt);border-color:var(--teal);color:var(--ink)}
+.icon-btn.saved{
+  background:var(--gold-soft);
+  border-color:#e2b755;
+  color:#9c6506;
+}
+[data-theme="dark"] .icon-btn.saved{color:#f6c453;border-color:rgba(245,190,79,.45)}
+.icon-btn.copied{
+  background:var(--emerald-soft);
+  border-color:var(--emerald-line);
+  color:var(--emerald);
+}
+
+/* Hero Banner */
+.banner{
+  border-radius:22px;
+  background:
+    radial-gradient(circle at 88% 18%,rgba(245,190,79,.16),transparent 34%),
+    radial-gradient(circle at 12% 110%,rgba(53,190,174,.22),transparent 42%),
+    linear-gradient(128deg,#0f2b32 0%,#0b5c5b 58%,#137a72 100%);
+  color:#fff;
+  padding:30px 32px;
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);
+  align-items:center;
+  gap:28px;
+  position:relative;
+  overflow:hidden;
+  box-shadow:var(--shadow-sm);
+}
+.banner::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.10) 1px,transparent 1px);
+  background-size:22px 22px;
+  mask-image:linear-gradient(90deg,transparent 20%,rgba(0,0,0,.55) 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 20%,rgba(0,0,0,.55) 100%);
+  pointer-events:none;
+}
+.banner-left,.banner-quick{position:relative;z-index:1}
+.banner-eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.11em;
+  color:var(--gold);
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.14);
+  padding:5px 11px;
+  border-radius:999px;
+  margin-bottom:13px;
+}
+.banner h1{
+  font-size:clamp(26px,3.2vw,37px);
+  font-weight:800;
+  letter-spacing:-.03em;
+  margin-bottom:10px;
+  max-width:18ch;
+}
+.banner p{
+  font-size:14.5px;
+  color:#d9f1ec;
+  max-width:56ch;
+  line-height:1.58;
+}
+.banner-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+
+/* Hero Quick Jump Glass Panel */
+.banner-quick{
+  background:rgba(8,29,34,.42);
+  border:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-radius:16px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.bq-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  color:#cce9e3;
+}
+.bq-live{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:#8ff0c9;
+  font-size:10.5px;
+}
+.bq-live::before{
+  content:"";
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#55e0aa;
+}
+.bq-link{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  text-decoration:none;
+  padding:10px 12px;
+  border-radius:11px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.10);
+  transition:background .15s,border-color .15s,transform .14s;
+}
+.bq-link:hover{
+  background:rgba(255,255,255,.16);
+  border-color:rgba(255,255,255,.28);
+  transform:translateX(2px);
+}
+.bq-meta{display:flex;align-items:center;gap:10px;min-width:0}
+.bq-badge{
+  width:34px;
+  height:34px;
+  border-radius:9px;
+  display:grid;
+  place-items:center;
+  background:rgba(255,255,255,.16);
+  color:#fff;
+  flex:none;
+}
+.bq-title{
+  font-family:var(--font-display);
+  font-size:13px;
+  font-weight:700;
+  color:#fff;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.bq-sub{font-size:11.5px;color:#c2e2dc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Space Banner */
+.space-banner{
+  border-radius:20px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-left:5px solid var(--accent,var(--teal));
+  padding:22px 24px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:20px;
+  box-shadow:var(--shadow-xs);
+  margin-bottom:20px;
+}
+.space-banner-left{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+  min-width:0;
+}
+.space-icon{
+  width:54px;
+  height:54px;
+  border-radius:15px;
+  background:var(--accent-soft,var(--teal-soft));
+  color:var(--accent-ink,var(--teal-ink));
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.space-kicker{
+  font-size:11px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.1em;
+  color:var(--accent-ink,var(--teal-ink));
+  margin-bottom:4px;
+}
+.space-banner h1{font-size:clamp(22px,2.8vw,28px);font-weight:800}
+.space-banner p{color:var(--ink-soft);font-size:14px;margin-top:6px;max-width:62ch;line-height:1.55}
+.space-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:11px}
+.space-actions{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+
+/* Stats Strip */
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  margin-top:18px;
+}
+.stat-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:16px 18px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  box-shadow:var(--shadow-xs);
+  transition:transform .16s,border-color .16s,box-shadow .16s;
+}
+.stat-card:hover{transform:translateY(-2px);border-color:var(--line-strong);box-shadow:var(--shadow-sm)}
+.stat-ico{
+  width:44px;
+  height:44px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.stat-val{
+  font-family:var(--font-display);
+  font-size:23px;
+  font-weight:800;
+  line-height:1.1;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.stat-lbl{font-size:12px;color:var(--ink-muted);font-weight:600;margin-top:3px}
+
+/* Section Headers */
+.sec-head{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:14px;
+  margin:32px 0 15px;
+  flex-wrap:wrap;
+}
+.sec-head h2{font-size:20px;font-weight:800}
+.sec-head p{font-size:13.5px;color:var(--ink-muted);margin-top:3px}
+.link-btn{
+  border:0;
+  background:none;
+  color:var(--teal-ink);
+  font-size:13px;
+  font-weight:700;
+  padding:6px 10px;
+  border-radius:8px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  transition:background .14s;
+}
+.link-btn:hover{background:var(--teal-soft)}
+
+/* School Spaces Grid */
+.school-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:16px;
+}
+.school-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-top:3px solid var(--accent,var(--teal));
+  border-radius:var(--radius);
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+  box-shadow:var(--shadow-xs);
+  transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s,border-color .18s;
+  text-align:left;
+  width:100%;
+}
+.school-card:hover{
+  transform:translateY(-3px);
+  box-shadow:var(--shadow-sm);
+  border-color:var(--accent,var(--teal));
+}
+.sc-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+.sc-ico{
+  width:50px;
+  height:50px;
+  border-radius:14px;
+  background:var(--accent-soft,var(--teal-soft));
+  color:var(--accent-ink,var(--teal-ink));
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.sc-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sc-type{
+  font-size:10.5px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--accent-ink,var(--teal-ink));
+  background:var(--accent-soft,var(--teal-soft));
+  padding:4px 10px;
+  border-radius:999px;
+}
+.sc-state{
+  font-size:10.5px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.sc-state.active{background:var(--emerald-soft);color:var(--emerald);border:1px solid var(--emerald-line)}
+.sc-state.soon{background:var(--surface-muted);color:var(--ink-muted);border:1px solid var(--line-strong)}
+.sc-state .dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+.school-card h3{font-size:18.5px;font-weight:800}
+.school-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.55;flex:1}
+.sc-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-top:13px;
+  border-top:1px solid var(--line);
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink-muted);
+}
+.sc-enter{
+  color:var(--accent-ink,var(--teal-ink));
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  transition:gap .15s ease;
+}
+.school-card:hover .sc-enter{gap:8px}
+
+/* Planned Topics Roadmap (for empty school spaces like Elementary) */
+.roadmap-wrap{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:24px;
+  box-shadow:var(--shadow-xs);
+}
+.roadmap-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  flex-wrap:wrap;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:18px;
+}
+.roadmap-head h2{font-size:19px;font-weight:800}
+.roadmap-head p{font-size:13.5px;color:var(--ink-soft);margin-top:4px;max-width:56ch}
+.roadmap-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:13px;
+}
+.roadmap-card{
+  background:var(--surface-alt);
+  border:1px dashed var(--line-strong);
+  border-radius:14px;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+}
+.rm-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rm-ico{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:var(--accent-soft,var(--sky-soft));
+  color:var(--accent-ink,var(--sky-ink));
+  display:grid;
+  place-items:center;
+}
+.rm-tag{
+  font-size:10px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.07em;
+  color:var(--ink-muted);
+  background:var(--surface);
+  border:1px solid var(--line);
+  padding:3px 8px;
+  border-radius:999px;
+}
+.roadmap-card h3{font-size:14.5px;font-weight:700}
+.roadmap-card p{font-size:12.5px;color:var(--ink-muted);line-height:1.45}
+
+/* Filter Toolbar */
+.toolbar{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:12px 15px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+  box-shadow:var(--shadow-xs);
+}
+.pill-row{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.filter-pill{
+  border:1px solid var(--line-strong);
+  background:var(--surface);
+  color:var(--ink-soft);
+  padding:6px 12px;
+  border-radius:999px;
+  font-size:12.5px;
+  font-weight:600;
+  transition:background .13s,border-color .13s,color .13s;
+  white-space:nowrap;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.filter-pill:hover{background:var(--surface-alt);border-color:var(--teal);color:var(--ink)}
+.filter-pill[aria-pressed="true"]{
+  background:var(--sidebar);
+  border-color:var(--sidebar);
+  color:#fff;
+  font-weight:700;
+}
+[data-theme="dark"] .filter-pill[aria-pressed="true"]{
+  background:var(--teal);
+  border-color:var(--teal);
+}
+.pill-n{
+  font-size:11px;
+  opacity:.72;
+  font-variant-numeric:tabular-nums;
+}
+.toolbar-right{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.select-sm{
+  height:35px;
+  padding:0 10px;
+  border:1px solid var(--line-strong);
+  border-radius:9px;
+  background:var(--surface-alt);
+  color:var(--ink);
+  font-size:12.5px;
+  font-weight:600;
+}
+.select-sm:hover{border-color:var(--teal)}
+.view-toggle{
+  display:inline-flex;
+  border:1px solid var(--line-strong);
+  border-radius:9px;
+  overflow:hidden;
+  background:var(--surface-alt);
+  padding:2px;
+  gap:2px;
+}
+.view-btn{
+  border:0;
+  background:transparent;
+  padding:0 10px;
+  height:29px;
+  border-radius:7px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink-soft);
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.view-btn[aria-pressed="true"]{
+  background:var(--surface);
+  color:var(--ink);
+  font-weight:700;
+  box-shadow:var(--shadow-xs);
+}
+.results-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:12.5px;
+  color:var(--ink-muted);
+  margin:0 2px 14px;
+}
+.results-meta strong{color:var(--ink)}
+
+/* Course Cards — Grid View */
+.course-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:18px;
+}
+.course-card{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  box-shadow:var(--shadow-xs);
+  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .2s,border-color .2s;
+}
+.course-card:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-md);
+  border-color:var(--accent,var(--teal));
+}
+.course-cover{
+  height:126px;
+  background:linear-gradient(135deg,var(--accent,var(--teal)) 0%,var(--accent-dark,#075d59) 100%);
+  position:relative;
+  padding:15px 17px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  color:#fff;
+}
+.course-cover::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:16px 16px;
+  opacity:.55;
+  pointer-events:none;
+}
+.course-cover::after{
+  content:"";
+  position:absolute;
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.20) 0%,transparent 70%);
+  right:-48px;
+  bottom:-68px;
+  pointer-events:none;
+}
+.cover-top,.cover-bottom{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cover-bottom{align-items:flex-end}
+.unit-code{
+  font-size:10.5px;
+  font-weight:800;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  background:rgba(0,0,0,.24);
+  padding:4px 10px;
+  border-radius:999px;
+  backdrop-filter:blur(4px);
+}
+.status-badge{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  padding:4px 9px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+.status-badge.new{background:var(--gold);color:var(--gold-ink)}
+.status-badge.live{background:rgba(255,255,255,.95);color:#0f5744}
+.status-badge.live::before{content:"";width:6px;height:6px;border-radius:50%;background:#18a173}
+.status-badge.soon{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.cover-school{font-size:12px;font-weight:600;color:rgba(255,255,255,.94)}
+.cover-tile{
+  width:52px;
+  height:52px;
+  border-radius:14px;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.3);
+  backdrop-filter:blur(6px);
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:26px;
+  box-shadow:0 8px 18px rgba(0,0,0,.16);
+  transform:rotate(-3deg);
+  transition:transform .2s cubic-bezier(.22,1,.36,1);
+}
+.course-card:hover .cover-tile{transform:rotate(0deg) scale(1.05)}
+
+.course-body{
+  padding:18px 19px 19px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  flex:1;
+}
+.course-meta-top{
+  font-size:11px;
+  font-weight:800;
+  color:var(--accent-ink,var(--teal-ink));
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+.course-card h3{font-size:19px;font-weight:800;color:var(--ink)}
+.course-desc{
+  font-size:13.5px;
+  color:var(--ink-soft);
+  line-height:1.54;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.course-stats{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink-muted);
+  margin-top:3px;
+}
+.cs-item{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-variant-numeric:tabular-nums;
+}
+.chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.chip{
+  font-size:11.5px;
+  font-weight:600;
+  background:var(--surface-muted);
+  border:1px solid var(--line);
+  color:var(--ink-soft);
+  padding:3px 9px;
+  border-radius:999px;
+}
+.chip.accent{
+  background:var(--accent-soft,var(--teal-soft));
+  border-color:transparent;
+  color:var(--accent-ink,var(--teal-ink));
+  font-weight:700;
+}
+.course-actions{
+  margin-top:auto;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.course-actions .open-cta{flex:1}
+
+/* List View */
+.course-list{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow-xs);
+}
+.list-row{
+  display:grid;
+  grid-template-columns:52px minmax(0,1.6fr) 140px 140px 92px auto;
+  align-items:center;
+  gap:14px;
+  padding:15px 18px;
+  border-bottom:1px solid var(--line);
+  transition:background .12s;
+}
+.list-row:last-child{border-bottom:0}
+.list-row:hover{background:var(--surface-alt)}
+.list-head{
+  background:var(--surface-muted);
+  font-size:10.5px;
+  font-weight:800;
+  text-transform:uppercase;
+  letter-spacing:.09em;
+  color:var(--ink-muted);
+  padding:11px 18px;
+}
+.list-head:hover{background:var(--surface-muted)}
+.list-ico{
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  background:var(--accent-soft,var(--teal-soft));
+  color:var(--accent-ink,var(--teal-ink));
+  display:grid;
+  place-items:center;
+  font-size:21px;
+}
+.list-title-wrap strong{display:block;font-family:var(--font-display);font-size:15px;font-weight:800}
+.list-title-wrap small{display:block;font-size:12.5px;color:var(--ink-muted);margin-top:2px}
+.list-cell{font-size:12.5px;color:var(--ink-muted);font-weight:500}
+.list-cell b{display:block;color:var(--ink);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+.list-status{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  font-size:11px;
+  font-weight:700;
+  padding:4px 9px;
+  border-radius:999px;
+  white-space:nowrap;
+}
+.list-status.live{background:var(--emerald-soft);color:var(--emerald)}
+.list-status.soon{background:var(--surface-muted);color:var(--ink-muted)}
+.list-actions{display:flex;align-items:center;gap:6px;justify-content:flex-end}
+
+/* Info Strip & Guide */
+.info-strip{
+  margin-top:30px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+}
+.info-tile{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:15px;
+  padding:18px;
+  display:flex;
+  gap:13px;
+  align-items:flex-start;
+  box-shadow:var(--shadow-xs);
+}
+.info-ico{
+  width:38px;
+  height:38px;
+  border-radius:10px;
+  background:var(--teal-soft);
+  color:var(--teal-ink);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.info-tile b{display:block;font-family:var(--font-display);font-size:14px;font-weight:700;margin-bottom:3px}
+.info-tile small{display:block;font-size:12.5px;color:var(--ink-muted);line-height:1.5}
+
+.guide-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:22px 24px;
+  box-shadow:var(--shadow-xs);
+}
+.panel-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.panel-ico{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:var(--teal-soft);
+  color:var(--teal-ink);
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.panel h3{font-size:17px;font-weight:800}
+.step-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.step-list li{display:flex;align-items:flex-start;gap:11px;font-size:14px;color:var(--ink-soft);line-height:1.55}
+.step-num{
+  width:24px;
+  height:24px;
+  border-radius:50%;
+  background:var(--surface-muted);
+  border:1px solid var(--line-strong);
+  color:var(--ink);
+  font-size:12px;
+  font-weight:800;
+  display:grid;
+  place-items:center;
+  flex:none;
+  margin-top:1px;
+}
+.kbd-grid{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+.kbd-item{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:8px 12px;
+  font-size:13px;
+  color:var(--ink-soft);
+}
+kbd{
+  font-family:var(--font-body);
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--line-strong);
+  border-bottom-width:2px;
+  border-radius:6px;
+  padding:2px 7px;
+}
+.privacy-note{
+  margin-top:16px;
+  background:var(--emerald-soft);
+  border:1px solid var(--emerald-line);
+  border-left:4px solid var(--emerald);
+  border-radius:13px;
+  padding:15px 18px;
+  font-size:13.5px;
+  color:var(--ink);
+  display:flex;
+  align-items:flex-start;
+  gap:11px;
+}
+.privacy-note .icon{color:var(--emerald);margin-top:1px}
+
+.soft-notice{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:var(--gold-soft);
+  border:1px solid #e6cb81;
+  border-radius:12px;
+  padding:12px 15px;
+  font-size:13px;
+  color:#5c450d;
+  margin-bottom:18px;
+}
+[data-theme="dark"] .soft-notice{color:#f5d889;border-color:rgba(245,190,79,.35)}
+
+/* Empty State */
+.empty{
+  background:var(--surface);
+  border:1.5px dashed var(--line-strong);
+  border-radius:var(--radius);
+  padding:48px 24px;
+  text-align:center;
+  grid-column:1/-1;
+}
+.empty-ico{
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  background:var(--surface-muted);
+  color:var(--ink-muted);
+  display:grid;
+  place-items:center;
+  margin:0 auto 12px;
+}
+.empty h3{font-size:19px;margin-bottom:6px}
+.empty p{font-size:14px;color:var(--ink-muted);max-width:440px;margin:0 auto 18px}
+
+/* Modal */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(7,20,25,.58);
+  backdrop-filter:blur(4px);
+  -webkit-backdrop-filter:blur(4px);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:120;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:min(580px,100%);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 28px 70px rgba(4,16,20,.36);
+  animation:pop .2s cubic-bezier(.22,1,.36,1);
+  max-height:90vh;
+  display:flex;
+  flex-direction:column;
+}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.modal-cover{
+  padding:22px 24px;
+  color:#fff;
+  background:linear-gradient(135deg,var(--accent,var(--teal)) 0%,var(--accent-dark,#075d59) 100%);
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+  position:relative;
+  overflow:hidden;
+}
+.modal-cover::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1px);
+  background-size:16px 16px;
+  opacity:.45;
+  pointer-events:none;
+}
+.modal-cover > *{position:relative;z-index:1}
+.modal-cover h2{font-size:24px;font-weight:800;margin-top:8px}
+.modal-close{
+  border:0;
+  background:rgba(255,255,255,.2);
+  color:#fff;
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  flex:none;
+}
+.modal-close:hover{background:rgba(255,255,255,.32)}
+.modal-body{padding:22px 24px;overflow-y:auto}
+.modal-body p{font-size:14.5px;color:var(--ink-soft);line-height:1.6}
+.modal-facts{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+  margin:18px 0;
+}
+.fact{
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px 12px;
+  text-align:center;
+}
+.fact b{display:block;font-family:var(--font-display);font-size:18px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.fact small{font-size:11.5px;color:var(--ink-muted);font-weight:600}
+.modal-label{
+  font-size:11px;
+  font-weight:800;
+  color:var(--ink-muted);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  margin:16px 0 8px;
+}
+.highlight-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.highlight-list li{
+  display:flex;
+  align-items:flex-start;
+  gap:8px;
+  font-size:13.5px;
+  color:var(--ink-soft);
+}
+.highlight-list .icon{color:var(--emerald);margin-top:2px}
+.url-box{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--surface-alt);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:6px 6px 6px 12px;
+  margin-top:16px;
+}
+.url-text{
+  font-size:12px;
+  color:var(--ink-muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  flex:1;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.modal-foot{
+  padding:14px 24px 18px;
+  border-top:1px solid var(--line);
+  background:var(--surface-alt);
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:9px;
+  flex-wrap:wrap;
+}
+
+/* Footer */
+.footer{
+  border-top:1px solid var(--line);
+  background:var(--surface-muted);
+  padding:20px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  font-size:12.5px;
+  color:var(--ink-muted);
+}
+.footer b{color:var(--ink)}
+
+/* Toast */
+.toast{
+  position:fixed;
+  bottom:22px;
+  left:50%;
+  transform:translate(-50%,120px);
+  background:var(--sidebar);
+  color:#fff;
+  border:1px solid rgba(255,255,255,.12);
+  padding:11px 18px;
+  border-radius:999px;
+  font-size:13px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  box-shadow:0 14px 32px rgba(7,20,25,.35);
+  transition:transform .24s cubic-bezier(.22,1,.36,1);
+  z-index:160;
+  max-width:calc(100vw - 32px);
+}
+.toast .icon{color:var(--gold)}
+.toast.on{transform:translate(-50%,0)}
+
+.hidden{display:none!important}
+
+/* Responsive */
+@media(max-width:1160px){
+  .banner{grid-template-columns:1fr;gap:20px}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .list-row{grid-template-columns:48px minmax(0,1.4fr) 120px 88px auto}
+  .list-col-meta,.list-head .list-col-meta{display:none}
+}
+@media(max-width:940px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0);box-shadow:0 20px 56px rgba(0,0,0,.4)}
+  .sb-close{display:grid}
+  .main-shell{margin-left:0}
+  .menu-btn{display:grid}
+  .access-chip{display:none}
+  .info-strip,.guide-grid{grid-template-columns:1fr}
+  .space-banner{flex-direction:column}
+}
+@media(max-width:680px){
+  .topbar{padding:0 14px;gap:8px}
+  .search-wrap{width:146px}
+  .search-kbd{display:none}
+  .search-input{padding-right:30px;height:36px}
+  .content{padding:18px 14px 44px}
+  .banner{padding:22px 20px;border-radius:18px}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .stat-card{padding:13px;gap:10px}
+  .stat-ico{width:38px;height:38px}
+  .stat-val{font-size:20px}
+  .course-grid,.school-grid{grid-template-columns:1fr}
+  .list-head{display:none}
+  .list-row{grid-template-columns:46px 1fr;gap:10px;padding:14px}
+  .list-col-level{grid-column:2}
+  .list-col-status{grid-column:2;justify-self:start}
+  .list-actions{grid-column:1/-1;justify-content:flex-start}
+  .list-actions .open-cta{flex:1}
+  .modal-facts{grid-template-columns:1fr 1fr 1fr;gap:7px}
+  .modal-foot{flex-direction:column-reverse;align-items:stretch}
+  .modal-foot .btn{width:100%}
+  .footer{padding:18px 14px;flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a href="#mainContent" class="skip-link">Skip to main content</a>
+
+<div class="app">
+  <div class="sb-backdrop" id="sbBackdrop" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Portal navigation">
+    <div class="sb-brand">
+      <a href="#dashboard" class="sb-brand-link" id="brandLink">
+        <span class="sb-logo" id="sbLogoMark" aria-hidden="true"></span>
+        <span>
+          <div class="sb-title" id="siteTitle">ELTA English Hub</div>
+          <div class="sb-sub" id="siteSubtitle">Open Learning Portal</div>
+        </span>
+      </a>
+      <button type="button" class="sb-close" id="sbClose" aria-label="Close navigation menu"></button>
+    </div>
+
+    <div class="sb-scroll">
+      <nav class="sb-group" aria-label="Main menu">
+        <div class="sb-label">Overview</div>
+        <button type="button" class="sb-item" data-nav="dashboard">
+          <span class="sb-item-left"><span class="sb-ico" data-icon="home"></span><span class="sb-text">Dashboard</span></span>
+        </button>
+        <button type="button" class="sb-item" data-nav="courses">
+          <span class="sb-item-left"><span class="sb-ico" data-icon="layers"></span><span class="sb-text">All Lessons</span></span>
+          <span class="sb-count" id="sbAllCount">0</span>
+        </button>
+        <button type="button" class="sb-item" data-nav="saved">
+          <span class="sb-item-left"><span class="sb-ico" data-icon="bookmark"></span><span class="sb-text">Bookmarked</span></span>
+          <span class="sb-count" id="sbSavedCount">0</span>
+        </button>
+      </nav>
+
+      <nav class="sb-group" aria-label="Schools and learning spaces">
+        <div class="sb-label">Schools &amp; Spaces</div>
+        <div id="sbSchools"></div>
+      </nav>
+
+      <nav class="sb-group" aria-label="Browse by level">
+        <div class="sb-label">Browse by Level</div>
+        <div id="sbLevels"></div>
+      </nav>
+
+      <nav class="sb-group" aria-label="Resources">
+        <div class="sb-label">Resources</div>
+        <button type="button" class="sb-item" data-nav="guide">
+          <span class="sb-item-left"><span class="sb-ico" data-icon="compass"></span><span class="sb-text">How to Use</span></span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sb-foot">
+      <div class="open-pill"><span class="open-dot" aria-hidden="true"></span>Open Access · No Login</div>
+      <div class="sb-author" id="sbAuthor">Muhammad Ghalih</div>
+      <div class="sb-role" id="sbRole">English Language Teaching Assistant (ELTA)</div>
+    </div>
+  </aside>
+
+  <div class="main-shell">
+    <header class="topbar">
+      <div class="tb-left">
+        <button type="button" class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-controls="sidebar" aria-expanded="false"></button>
+        <nav class="crumbs" id="breadcrumbs" aria-label="Breadcrumb"></nav>
+      </div>
+
+      <div class="tb-right">
+        <div class="search-wrap" id="searchWrap">
+          <span class="search-ico" id="searchIco" aria-hidden="true"></span>
+          <label for="globalSearch" class="sr-only">Search lessons, levels, or skills</label>
+          <input type="search" id="globalSearch" class="search-input" placeholder="Search lessons…" autocomplete="off">
+          <span class="search-kbd" aria-hidden="true">/</span>
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search"></button>
+        </div>
+        <button type="button" class="tb-icon-btn" id="sharePortalBtn" title="Copy portal link" aria-label="Copy portal link"></button>
+        <button type="button" class="tb-icon-btn" id="themeToggle" title="Switch color theme" aria-label="Switch to dark mode"></button>
+        <span class="access-chip" id="accessChip"></span>
+      </div>
+    </header>
+
+    <main class="content" id="mainContent" tabindex="-1"></main>
+
+    <footer class="footer">
+      <div><b id="ftAuthor">Muhammad Ghalih</b> — <span id="ftRole">English Language Teaching Assistant (ELTA)</span></div>
+      <div>Open-access learning hub · No accounts, names, or grades collected</div>
+    </footer>
+  </div>
+</div>
+
+<!-- Lesson Preview Modal -->
+<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-cover" id="modalCover">
+      <div>
+        <span class="unit-code" id="modalUnitCode"></span>
+        <h2 id="modalTitle"></h2>
+        <div class="cover-school" id="modalSchool" style="margin-top:5px"></div>
+      </div>
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close lesson details"></button>
+    </div>
+    <div class="modal-body">
+      <p id="modalDesc"></p>
+      <div class="modal-facts" id="modalFacts"></div>
+      <div id="modalHighlightsWrap" class="hidden">
+        <div class="modal-label">What Students Will Practice</div>
+        <ul class="highlight-list" id="modalHighlights"></ul>
+      </div>
+      <div class="modal-label">Skills Covered</div>
+      <div class="chip-row" id="modalSkills"></div>
+      <div class="url-box">
+        <span class="url-text" id="modalUrlText"></span>
+        <button type="button" class="btn outline small" id="modalUrlCopy">Copy URL</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn outline small" id="modalBookmark"></button>
+      <button type="button" class="btn outline small" id="modalCopy"></button>
+      <a href="#" class="btn primary small" id="modalOpen"></a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span class="icon" id="toastIco" aria-hidden="true"></span>
+  <span id="toastText"></span>
+</div>
+
+<script>
+/* =========================================================================
+   KONFIGURASI PORTAL — UBAH BAGIAN INI UNTUK MENAMBAH SEKOLAH / MATERI BARU
+   ========================================================================= */
+
+const SITE_CONFIG = {
+  title: 'ELTA English Hub',
+  subtitle: 'Open Learning Portal',
+  author: 'Muhammad Ghalih',
+  role: 'English Language Teaching Assistant (ELTA)',
+  heroHeadline: 'Interactive English Lessons, Ready Anytime.',
+  heroDescription: 'An open-access learning hub built like a clean class portal. Pick your school or level, listen to clear audio examples, and practice with a partner — no login needed.'
+};
+
+const SCHOOLS = [
+  {
+    id: 'elementary',
+    name: 'Elementary School',
+    shortName: 'Elementary',
+    type: 'School Program',
+    levelsHint: 'Grades 1–6',
+    iconKey: 'backpack',
+    color: '#1d6a9f',
+    colorDark: '#144b73',
+    colorSoft: '#e6f2fa',
+    colorInk: '#165785',
+    colorInkDark: '#87c7f5',
+    description: 'Visual, playful English lessons for Grade 1–6 learners covering phonics, everyday words, simple sentences, and classroom games.',
+    roadmap: [
+      { iconKey: 'volume', title: 'Phonics & Sounds', text: 'Letter sounds, pronunciation rhythm, and listening warm-ups.' },
+      { iconKey: 'book', title: 'Everyday Vocabulary', text: 'Colors, school items, food, animals, and daily words with pictures.' },
+      { iconKey: 'message', title: 'Simple Sentences', text: 'Short greetings, polite requests, and easy partner Q&A.' },
+      { iconKey: 'sparkles', title: 'Interactive Games', text: 'Low-pressure matching, sorting, and quick review challenges.' }
+    ]
+  },
+  {
+    id: 'junior-high',
+    name: 'Junior High School',
+    shortName: 'Junior High',
+    type: 'School Program',
+    levelsHint: 'Grades 7–9',
+    iconKey: 'school',
+    color: '#0a7c76',
+    colorDark: '#075d59',
+    colorSoft: '#e1f4ef',
+    colorInk: '#08615c',
+    colorInkDark: '#74e0d8',
+    description: 'Everyday interactive English lessons for Grade 7–9 students covering vocabulary, grammar, listening, and partner role plays.'
+  }
+
+  /* ---- CONTOH CARA MENAMBAH SEKOLAH / KAMPUS LAIN ----
+     Hapus tanda komentar pembuka dan penutup di blok ini untuk mengaktifkan:
+  ,{
+    id: 'campus-program',
+    name: 'University English Classes',
+    shortName: 'University',
+    type: 'Campus Program',
+    levelsHint: 'Undergraduate',
+    iconKey: 'award',
+    color: '#5b4cb8',
+    colorDark: '#3f338a',
+    colorSoft: '#eeebfb',
+    colorInk: '#493b9d',
+    colorInkDark: '#b8aef7',
+    description: 'Speaking, academic discussion, and workplace English modules for undergraduate classes.'
+  }
+  ---- AKHIR CONTOH ---- */
+];
+
+const LESSONS = [
+  {
+    id: 'tidy-space-lab',
+    unitCode: 'G7 · Unit 1',
+    title: 'TIDY SPACE LAB',
+    schoolId: 'junior-high',
+    level: 'Grade 7',
+    topic: 'Our Environment & Organization',
+    description: 'Organize your classroom and bedroom, find objects using prepositions, sort smart storage, and practice tidy-up conversations.',
+    iconKey: 'basket',
+    modules: 8,
+    words: 36,
+    skills: ['Vocabulary', 'Grammar', 'Speaking', 'Games'],
+    highlights: [
+      'Classroom and bedroom object vocabulary with audio practice',
+      'Prepositions of place to describe where items belong',
+      'Sorting storage activities and tidy-up partner dialogues'
+    ],
+    url: 'https://ghalihhh.github.io/tidy-space-lab/',
+    accent: '#0a7c76',
+    accentDark: '#075d59',
+    accentSoft: '#e1f4ef',
+    accentInk: '#08615c',
+    accentInkDark: '#74e0d8',
+    status: 'live',
+    badge: 'Live',
+    order: 1
+  },
+  {
+    id: 'family-connect',
+    unitCode: 'G8 · Unit 1',
+    title: 'FAMILY CONNECT',
+    schoolId: 'junior-high',
+    level: 'Grade 8',
+    topic: 'Relationships & Communication',
+    description: 'Talk about family relationships, practice active listening, build respectful “I-messages,” and solve everyday disagreements together.',
+    iconKey: 'message',
+    modules: 8,
+    words: 36,
+    skills: ['Vocabulary', 'Listening', 'Grammar', 'Speaking'],
+    highlights: [
+      'Family relationship terms and positive communication phrases',
+      'Active listening dialogues and respectful “I-message” patterns',
+      'Practical role plays for resolving everyday disagreements'
+    ],
+    url: './family-connect.html',
+    accent: '#c24e33',
+    accentDark: '#923620',
+    accentSoft: '#fcebe7',
+    accentInk: '#9a3b24',
+    accentInkDark: '#f6a996',
+    status: 'live',
+    badge: 'New',
+    order: 2
+  }
+
+  /* ---- CONTOH CARA MENAMBAH MATERI BARU (SD / SMP / KAMPUS) ----
+     Hapus tanda komentar pembuka dan penutup di blok ini untuk mengaktifkan:
+  ,{
+    id: 'colors-and-toys-g1',
+    unitCode: 'G1 · Unit 1',
+    title: 'COLORS & TOYS',
+    schoolId: 'elementary',
+    level: 'Grade 1',
+    topic: 'Everyday Words & Sounds',
+    description: 'Learn basic colors and classroom toys with big visuals, clear audio, and simple matching games.',
+    icon: '🧸',           // Bisa pakai emoji ATAU iconKey: 'sparkles'
+    modules: 6,
+    words: 24,
+    skills: ['Vocabulary', 'Listening', 'Games'],
+    highlights: [
+      'Core color and toy words with clear spoken audio',
+      'Simple listen-and-match classroom games'
+    ],
+    url: './elementary/colors-and-toys.html',
+    accent: '#1d6a9f',
+    accentDark: '#144b73',
+    accentSoft: '#e6f2fa',
+    accentInk: '#165785',
+    accentInkDark: '#87c7f5',
+    status: 'soon',       // gunakan 'soon' untuk Coming Soon, atau 'live' saat siap
+    badge: 'New',         // pilihan: 'New', 'Live', atau ''
+    order: 3
+  }
+  ---- AKHIR CONTOH ---- */
+];
+
+/* =========================================================================
+   INLINE SVG ICON LIBRARY (Konsisten di Windows, Android, iOS, macOS)
+   ========================================================================= */
+
+const ICON_PATHS = {
+  logo: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M9.5 8h6M9.5 12h4"/>',
+  home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"/>',
+  layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 12 12 17 22 12"/><polyline points="2 17 12 22 22 17"/>',
+  bookmark: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>',
+  bookmarkFill: '<path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" fill="currentColor"/>',
+  star: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+  starFill: '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="currentColor"/>',
+  search: '<circle cx="11" cy="11" r="7.5"/><line x1="20.5" y1="20.5" x2="16.5" y2="16.5"/>',
+  x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+  menu: '<line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>',
+  chevronRight: '<polyline points="9 18 15 12 9 6"/>',
+  arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+  arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+  info: '<circle cx="12" cy="12" r="9.5"/><line x1="12" y1="16" x2="12" y2="12"/><circle cx="12" cy="8.2" r=".7" fill="currentColor"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07L13 19.07"/>',
+  check: '<polyline points="20 6 9 17 4 12"/>',
+  sun: '<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M2 12h2.5M19.5 12H22M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/>',
+  moon: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+  globe: '<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><line x1="2.8" y1="9" x2="21.2" y2="9"/><line x1="2.8" y1="15" x2="21.2" y2="15"/>',
+  book: '<path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 15.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13a3 3 0 0 0-3 3v14a2 2 0 0 1 2-2h7.5a2.5 2.5 0 0 0 2.5-2.5z"/>',
+  school: '<path d="M3 21h18"/><path d="M5 21V10l7-5 7 5v11"/><path d="M9 21v-5h6v5"/><path d="M9.5 11.5h5"/>',
+  backpack: '<path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9 6V4a3 3 0 0 1 6 0v2"/><rect x="8" y="13" width="8" height="5" rx="1"/><path d="M4 11h16"/>',
+  basket: '<path d="M5 11l4-7"/><path d="M19 11l-4-7"/><path d="M2 11h20"/><path d="M3.5 11l1.6 7.4A2 2 0 0 0 7.1 20h9.8a2 2 0 0 0 2-1.6L20.5 11"/><path d="M9 11v9M15 11v9"/>',
+  message: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>',
+  compass: '<circle cx="12" cy="12" r="9.5"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1" fill="currentColor"/><circle cx="4" cy="12" r="1" fill="currentColor"/><circle cx="4" cy="18" r="1" fill="currentColor"/>',
+  volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.8 5.8a9 9 0 0 1 0 12.4"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>',
+  sparkles: '<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+  clock: '<circle cx="12" cy="12" r="9.5"/><polyline points="12 6.5 12 12 16 14"/>',
+  award: '<circle cx="12" cy="8.5" r="5.5"/><path d="M8.5 13.2 7 22l5-2.8L17 22l-1.5-8.8"/>',
+  puzzle: '<path d="M19 13.5a2 2 0 1 0 0-3V7a2 2 0 0 0-2-2h-3.5a2 2 0 1 0-3 0H7a2 2 0 0 0-2 2v3.5a2 2 0 1 1 0 3V17a2 2 0 0 0 2 2h3.5a2 2 0 1 1 3 0H17a2 2 0 0 0 2-2z"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  lockOpen: '<rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>',
+  keyboard: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 13h.01M10 13h.01M14 13h.01M18 13h.01M8 16h8"/>',
+  seed: '<path d="M12 22V12"/><path d="M12 12c0-4.5 3.5-8 8-8 0 4.5-3.5 8-8 8z"/><path d="M12 15c0-3.5-2.8-6.5-6.5-6.5 0 3.5 2.8 6.5 6.5 6.5z"/>'
+};
+
+function makeIcon(name, size = 18, extraClass = '') {
+  const wrap = document.createElement('span');
+  wrap.className = extraClass ? `icon ${extraClass}` : 'icon';
+  wrap.setAttribute('aria-hidden', 'true');
+  const paths = ICON_PATHS[name] || ICON_PATHS.book;
+  wrap.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+  return wrap;
+}
+
+function makeVisualIcon(item, size = 24) {
+  if (item && item.iconKey && ICON_PATHS[item.iconKey]) {
+    return makeIcon(item.iconKey, size);
+  }
+  const sp = document.createElement('span');
+  sp.setAttribute('aria-hidden', 'true');
+  sp.style.fontSize = `${size}px`;
+  sp.style.lineHeight = '1';
+  sp.textContent = (item && item.icon) ? item.icon : '📘';
+  return sp;
+}
+
+/* =========================================================================
+   STATE & LOCAL PREFERENCES (Tanpa login, tanpa database!)
+   ========================================================================= */
+
+const BOOKMARK_KEY = 'elta_hub_bookmarks_v1';
+const LAYOUT_KEY = 'elta_hub_layout_v1';
+const THEME_KEY = 'elta_hub_theme_v1';
+
+function loadBookmarks() {
+  try {
+    const raw = localStorage.getItem(BOOKMARK_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(parsed) ? parsed : []);
+  } catch (e) {
+    return new Set();
+  }
+}
+
+function saveBookmarks() {
+  try {
+    localStorage.setItem(BOOKMARK_KEY, JSON.stringify(Array.from(state.bookmarks)));
+  } catch (e) {}
+}
+
+function loadLayout() {
+  try {
+    const v = localStorage.getItem(LAYOUT_KEY);
+    return v === 'list' ? 'list' : 'grid';
+  } catch (e) {
+    return 'grid';
+  }
+}
+
+function saveLayout(layout) {
+  try {
+    localStorage.setItem(LAYOUT_KEY, layout);
+  } catch (e) {}
+}
+
+const state = {
+  view: 'dashboard',    // dashboard | courses | school | level | saved | guide
+  schoolId: null,
+  level: 'All',
+  skill: 'All',
+  status: 'All',        // All | live | soon
+  sort: 'featured',     // featured | level | title
+  query: '',
+  layout: loadLayout(),
+  bookmarks: loadBookmarks(),
+  modalLessonId: null,
+  lastTrigger: null
+};
+
+const $ = id => document.getElementById(id);
+let toastTimer;
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined && text !== null) node.textContent = String(text);
+  return node;
+}
+
+function getTheme() {
+  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+
+function applyAccentVars(target, obj) {
+  if (!obj) return;
+  const dark = getTheme() === 'dark';
+  const accent = obj.accent || obj.color || '#0a7c76';
+  const accentDark = obj.accentDark || obj.colorDark || '#075d59';
+  const accentSoft = obj.accentSoft || obj.colorSoft || '#e1f4ef';
+  const accentInk = dark
+    ? (obj.accentInkDark || obj.colorInkDark || '#9be3dc')
+    : (obj.accentInk || obj.colorInk || accent);
+  target.style.setProperty('--accent', accent);
+  target.style.setProperty('--accent-dark', accentDark);
+  target.style.setProperty('--accent-soft', dark ? hexToRgba(accent, 0.20) : accentSoft);
+  target.style.setProperty('--accent-ink', accentInk);
+}
+
+function hexToRgba(hex, alpha) {
+  const h = String(hex || '#0a7c76').replace('#', '');
+  if (h.length !== 6) return `rgba(10,124,118,${alpha})`;
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  return `rgba(${r},${g},${b},${alpha})`;
+}
+
+function syncThemeBtn() {
+  const dark = getTheme() === 'dark';
+  const btn = $('themeToggle');
+  btn.replaceChildren(makeIcon(dark ? 'sun' : 'moon', 17));
+  btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  btn.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+  const meta = $('themeColorMeta');
+  if (meta) meta.content = dark ? '#0c171b' : '#0f2930';
+}
+
+function toggleTheme() {
+  const next = getTheme() === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+  syncThemeBtn();
+  renderCurrentView();
+  if (state.modalLessonId) {
+    const lesson = LESSONS.find(l => l.id === state.modalLessonId);
+    if (lesson) applyAccentVars($('modalCover'), lesson);
+  }
+  showToast(next === 'dark' ? 'Dark theme enabled' : 'Light theme enabled', next === 'dark' ? 'moon' : 'sun');
+}
+
+function showToast(msg, iconName = 'check') {
+  $('toastIco').replaceChildren(makeIcon(iconName, 16));
+  $('toastText').textContent = msg;
+  const t = $('toast');
+  t.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('on'), 2400);
+}
+
+function getSchool(id) {
+  return SCHOOLS.find(s => s.id === id) || null;
+}
+
+function getAllLevels() {
+  const set = new Set();
+  LESSONS.forEach(l => { if (l.level) set.add(l.level); });
+  return Array.from(set).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+}
+
+function resolveFullUrl(rawUrl) {
+  try {
+    return new URL(rawUrl, window.location.href).href;
+  } catch (e) {
+    return rawUrl;
+  }
+}
+
+function flashCopiedBtn(btn) {
+  if (!btn) return;
+  btn.classList.add('copied');
+  btn.replaceChildren(makeIcon('check', 16));
+  setTimeout(() => {
+    btn.classList.remove('copied');
+    btn.replaceChildren(makeIcon('link', 16));
+  }, 1500);
+}
+
+function copyText(text, label, btn) {
+  const done = () => {
+    showToast(label, 'check');
+    flashCopiedBtn(btn);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, label, btn));
+  } else {
+    fallbackCopy(text, label, btn);
+  }
+}
+
+function fallbackCopy(text, label, btn) {
+  const inp = document.createElement('input');
+  inp.value = text;
+  document.body.appendChild(inp);
+  inp.select();
+  try {
+    document.execCommand('copy');
+    showToast(label, 'check');
+    flashCopiedBtn(btn);
+  } catch (e) {
+    showToast(text, 'link');
+  }
+  document.body.removeChild(inp);
+}
+
+function copyLessonLink(lesson, btn) {
+  copyText(resolveFullUrl(lesson.url), `Link copied: ${lesson.title}`, btn);
+}
+
+function copySpaceLink(school) {
+  const base = window.location.href.split('#')[0];
+  copyText(`${base}#school/${encodeURIComponent(school.id)}`, `Space link copied: ${school.shortName || school.name}`);
+}
+
+function copyPortalLink(btn) {
+  const base = window.location.href.split('#')[0];
+  copyText(base, 'Portal link copied', btn);
+}
+
+function toggleBookmark(lessonId) {
+  const added = !state.bookmarks.has(lessonId);
+  if (added) {
+    state.bookmarks.add(lessonId);
+    showToast('Saved to Bookmarked on this device', 'bookmarkFill');
+  } else {
+    state.bookmarks.delete(lessonId);
+    showToast('Removed from Bookmarked', 'bookmark');
+  }
+  saveBookmarks();
+  updateSidebarCounts();
+  renderCurrentView();
+  if (state.modalLessonId === lessonId) syncModalBookmarkBtn(lessonId);
+}
+
+/* =========================================================================
+   NAVIGATION & HASH ROUTING
+   ========================================================================= */
+
+function buildHash() {
+  if (state.view === 'school' && state.schoolId) return `#school/${encodeURIComponent(state.schoolId)}`;
+  if (state.view === 'level' && state.level !== 'All') return `#level/${encodeURIComponent(state.level.toLowerCase().replace(/\s+/g, '-'))}`;
+  if (state.view === 'courses') return '#courses';
+  if (state.view === 'saved') return '#saved';
+  if (state.view === 'guide') return '#guide';
+  return '#dashboard';
+}
+
+function navigate(view, opts = {}) {
+  state.view = view;
+  if (view === 'school') {
+    state.schoolId = opts.schoolId || (SCHOOLS[0] && SCHOOLS[0].id) || null;
+    state.level = 'All';
+    state.skill = 'All';
+    state.status = 'All';
+  } else if (view === 'level') {
+    state.schoolId = null;
+    state.level = opts.level || 'All';
+    state.skill = 'All';
+    state.status = 'All';
+  } else if (view === 'courses') {
+    state.schoolId = null;
+    if (!opts.keepFilters) {
+      state.level = 'All';
+      state.skill = 'All';
+      state.status = 'All';
+    }
+  } else {
+    state.schoolId = null;
+  }
+
+  try { history.replaceState(null, '', buildHash()); } catch (e) {}
+
+  closeSidebar();
+  renderSidebar();
+  renderBreadcrumbs();
+  renderCurrentView();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+function applyHash() {
+  const raw = decodeURIComponent((window.location.hash || '').replace(/^#/, ''));
+  if (!raw || raw === 'dashboard' || raw === 'top') {
+    state.view = 'dashboard';
+    state.schoolId = null;
+    return null;
+  }
+  if (raw === 'courses' || raw === 'all') {
+    state.view = 'courses';
+    state.schoolId = null;
+    return null;
+  }
+  if (raw === 'saved' || raw === 'bookmarked') {
+    state.view = 'saved';
+    state.schoolId = null;
+    return null;
+  }
+  if (raw === 'guide' || raw === 'help') {
+    state.view = 'guide';
+    state.schoolId = null;
+    return null;
+  }
+  if (raw.startsWith('school/')) {
+    const sid = raw.slice(7);
+    if (getSchool(sid)) {
+      state.view = 'school';
+      state.schoolId = sid;
+      return null;
+    }
+  }
+  if (raw.startsWith('level/')) {
+    const slug = raw.slice(6).toLowerCase();
+    const matched = getAllLevels().find(lv => lv.toLowerCase().replace(/\s+/g, '-') === slug);
+    if (matched) {
+      state.view = 'level';
+      state.level = matched;
+      return null;
+    }
+  }
+  if (raw.startsWith('lesson/')) {
+    const lid = raw.slice(7);
+    const exists = LESSONS.some(l => l.id === lid);
+    state.view = 'courses';
+    state.schoolId = null;
+    return exists ? lid : null;
+  }
+  state.view = 'dashboard';
+  return null;
+}
+
+/* =========================================================================
+   SIDEBAR & BREADCRUMBS
+   ========================================================================= */
+
+function openSidebar() {
+  $('sidebar').classList.add('open');
+  $('sbBackdrop').classList.add('open');
+  $('menuBtn').setAttribute('aria-expanded', 'true');
+}
+
+function closeSidebar() {
+  $('sidebar').classList.remove('open');
+  $('sbBackdrop').classList.remove('open');
+  $('menuBtn').setAttribute('aria-expanded', 'false');
+}
+
+function updateSidebarCounts() {
+  $('sbAllCount').textContent = LESSONS.length;
+  const validSaved = Array.from(state.bookmarks).filter(id => LESSONS.some(l => l.id === id)).length;
+  const savedBadge = $('sbSavedCount');
+  savedBadge.textContent = validSaved;
+  savedBadge.classList.toggle('has-saved', validSaved > 0);
+}
+
+function renderSidebar() {
+  updateSidebarCounts();
+
+  document.querySelectorAll('.sb-item[data-nav]').forEach(btn => {
+    const active = state.view === btn.dataset.nav;
+    btn.classList.toggle('active', active);
+    if (active) btn.setAttribute('aria-current', 'page');
+    else btn.removeAttribute('aria-current');
+  });
+
+  const sbSchools = $('sbSchools');
+  sbSchools.replaceChildren();
+  SCHOOLS.forEach(s => {
+    const count = LESSONS.filter(l => l.schoolId === s.id).length;
+    const btn = el('button', 'sb-item');
+    btn.type = 'button';
+    const isActive = state.view === 'school' && state.schoolId === s.id;
+    btn.classList.toggle('active', isActive);
+    if (isActive) btn.setAttribute('aria-current', 'page');
+    const left = el('span', 'sb-item-left');
+    const dot = el('span', 'sb-dot');
+    dot.style.setProperty('--dot-color', s.color);
+    left.append(dot, el('span', 'sb-text', s.shortName || s.name));
+    const badge = count === 0 ? el('span', 'sb-count soon-pill', 'Soon') : el('span', 'sb-count', count);
+    btn.append(left, badge);
+    btn.addEventListener('click', () => navigate('school', { schoolId: s.id }));
+    sbSchools.append(btn);
+  });
+
+  const sbLevels = $('sbLevels');
+  sbLevels.replaceChildren();
+  const levels = getAllLevels();
+  if (!levels.length) {
+    sbLevels.append(el('div', 'sb-label', 'No levels yet'));
+    return;
+  }
+  levels.forEach(lv => {
+    const count = LESSONS.filter(l => l.level === lv).length;
+    const btn = el('button', 'sb-item');
+    btn.type = 'button';
+    const isActive = state.view === 'level' && state.level === lv;
+    btn.classList.toggle('active', isActive);
+    if (isActive) btn.setAttribute('aria-current', 'page');
+    const left = el('span', 'sb-item-left');
+    const ico = el('span', 'sb-ico');
+    ico.append(makeIcon('book', 15));
+    left.append(ico, el('span', 'sb-text', lv));
+    btn.append(left, el('span', 'sb-count', count));
+    btn.addEventListener('click', () => navigate('level', { level: lv }));
+    sbLevels.append(btn);
+  });
+}
+
+function renderBreadcrumbs() {
+  const c = $('breadcrumbs');
+  c.replaceChildren();
+
+  const homeBtn = el('button', '');
+  homeBtn.type = 'button';
+  homeBtn.append(makeIcon('home', 14), el('span', '', 'Home'));
+  homeBtn.addEventListener('click', () => navigate('dashboard'));
+
+  const addSep = () => {
+    const sep = el('span', 'sep');
+    sep.append(makeIcon('chevronRight', 13));
+    c.append(sep);
+  };
+
+  if (state.view === 'dashboard') {
+    c.append(el('span', 'current', 'Dashboard'));
+    return;
+  }
+
+  c.append(homeBtn);
+  addSep();
+
+  if (state.view === 'courses') {
+    c.append(el('span', 'current', 'All Lessons'));
+  } else if (state.view === 'school') {
+    const s = getSchool(state.schoolId);
+    c.append(el('span', '', 'Spaces'));
+    addSep();
+    c.append(el('span', 'current', s ? s.name : 'School'));
+  } else if (state.view === 'level') {
+    c.append(el('span', '', 'Levels'));
+    addSep();
+    c.append(el('span', 'current', state.level));
+  } else if (state.view === 'saved') {
+    c.append(el('span', 'current', 'Bookmarked'));
+  } else if (state.view === 'guide') {
+    c.append(el('span', 'current', 'How to Use'));
+  }
+}
+
+/* =========================================================================
+   FILTERING & SORTING
+   ========================================================================= */
+
+function filterLessons(baseList) {
+  const q = state.query.trim().toLowerCase();
+  const list = baseList.filter(lesson => {
+    if (state.level !== 'All' && lesson.level !== state.level) return false;
+    if (state.skill !== 'All' && !(lesson.skills || []).includes(state.skill)) return false;
+    if (state.status === 'live' && lesson.status === 'soon') return false;
+    if (state.status === 'soon' && lesson.status !== 'soon') return false;
+    if (q) {
+      const school = getSchool(lesson.schoolId);
+      const hay = [
+        lesson.title,
+        lesson.unitCode,
+        lesson.level,
+        lesson.topic,
+        lesson.description,
+        school ? school.name : '',
+        ...(lesson.skills || [])
+      ].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (state.sort === 'title') {
+    list.sort((a, b) => a.title.localeCompare(b.title));
+  } else if (state.sort === 'level') {
+    list.sort((a, b) => (a.level || '').localeCompare(b.level || '', undefined, { numeric: true }) || (a.order || 99) - (b.order || 99));
+  } else {
+    list.sort((a, b) => (a.order || 99) - (b.order || 99));
+  }
+
+  return list;
+}
+
+function hasActiveFilters() {
+  return Boolean(
+    state.query.trim() ||
+    (state.view !== 'level' && state.level !== 'All') ||
+    state.skill !== 'All' ||
+    state.status !== 'All'
+  );
+}
+
+function clearFilters() {
+  state.query = '';
+  state.skill = 'All';
+  state.status = 'All';
+  if (state.view !== 'level') state.level = 'All';
+  $('globalSearch').value = '';
+  syncSearchUI();
+  renderCurrentView();
+}
+
+function syncSearchUI() {
+  const hasVal = $('globalSearch').value.length > 0;
+  $('searchWrap').classList.toggle('has-value', hasVal);
+  $('searchClear').classList.toggle('show', hasVal);
+}
+
+/* =========================================================================
+   COMPONENT BUILDERS
+   ========================================================================= */
+
+function buildSchoolCard(school) {
+  const schoolLessons = LESSONS.filter(l => l.schoolId === school.id);
+  const liveCount = schoolLessons.filter(l => l.status !== 'soon').length;
+  const levels = Array.from(new Set(schoolLessons.map(l => l.level))).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+  const card = el('button', 'school-card');
+  card.type = 'button';
+  applyAccentVars(card, school);
+
+  const top = el('div', 'sc-top');
+  const ico = el('div', 'sc-ico');
+  ico.append(makeVisualIcon(school, 24));
+  const badges = el('div', 'sc-badges');
+  badges.append(el('span', 'sc-type', school.type || 'Learning Space'));
+  const st = el('span', `sc-state ${liveCount > 0 ? 'active' : 'soon'}`);
+  st.append(el('span', 'dot'), el('span', '', liveCount > 0 ? 'Active' : 'Coming Soon'));
+  badges.append(st);
+  top.append(ico, badges);
+
+  const title = el('h3', '', school.name);
+  const desc = el('p', '', school.description);
+
+  const chips = el('div', 'chip-row');
+  if (school.levelsHint) chips.append(el('span', 'chip accent', school.levelsHint));
+  levels.forEach(lv => chips.append(el('span', 'chip', lv)));
+  if (!levels.length) chips.append(el('span', 'chip', 'Lessons in preparation'));
+
+  const foot = el('div', 'sc-foot');
+  const metaText = liveCount === 0
+    ? (school.levelsHint ? `Preparing units · ${school.levelsHint}` : 'Preparing units')
+    : `${liveCount} ${liveCount === 1 ? 'live lesson' : 'live lessons'}`;
+  const enter = el('span', 'sc-enter');
+  enter.append(el('span', '', liveCount === 0 ? 'Preview Space' : 'Enter Space'), makeIcon('arrowRight', 15));
+  foot.append(el('span', 'num', metaText), enter);
+
+  card.append(top, title, desc, chips, foot);
+  card.addEventListener('click', () => navigate('school', { schoolId: school.id }));
+  return card;
+}
+
+function buildCourseCard(lesson) {
+  const school = getSchool(lesson.schoolId);
+  const isSaved = state.bookmarks.has(lesson.id);
+
+  const card = el('article', 'course-card');
+  applyAccentVars(card, lesson);
+
+  const cover = el('div', 'course-cover');
+  const coverTop = el('div', 'cover-top');
+  coverTop.append(el('span', 'unit-code', lesson.unitCode || lesson.level));
+  if (lesson.status === 'soon') {
+    coverTop.append(el('span', 'status-badge soon', 'Coming Soon'));
+  } else if (lesson.badge) {
+    const cls = lesson.badge.toLowerCase() === 'new' ? 'status-badge new' : 'status-badge live';
+    coverTop.append(el('span', cls, lesson.badge));
+  }
+  const coverBottom = el('div', 'cover-bottom');
+  const tile = el('div', 'cover-tile');
+  tile.append(makeVisualIcon(lesson, 25));
+  coverBottom.append(
+    el('span', 'cover-school', `${school ? school.shortName : 'English'} · ${lesson.level}`),
+    tile
+  );
+  cover.append(coverTop, coverBottom);
+
+  const body = el('div', 'course-body');
+  body.append(
+    el('div', 'course-meta-top', lesson.topic || 'Interactive Lesson'),
+    el('h3', '', lesson.title),
+    el('p', 'course-desc', lesson.description)
+  );
+
+  const stats = el('div', 'course-stats');
+  const mItem = el('span', 'cs-item');
+  mItem.append(makeIcon('layers', 14), el('span', '', `${lesson.modules || 0} modules`));
+  const wItem = el('span', 'cs-item');
+  wItem.append(makeIcon('book', 14), el('span', '', `${lesson.words || 0} words`));
+  stats.append(mItem, wItem);
+  body.append(stats);
+
+  const chips = el('div', 'chip-row');
+  const skills = lesson.skills || [];
+  skills.slice(0, 3).forEach(sk => chips.append(el('span', 'chip', sk)));
+  if (skills.length > 3) chips.append(el('span', 'chip', `+${skills.length - 3}`));
+  body.append(chips);
+
+  const actions = el('div', 'course-actions');
+  if (lesson.status === 'soon') {
+    const soonBtn = el('button', 'btn outline small open-cta');
+    soonBtn.type = 'button';
+    soonBtn.disabled = true;
+    soonBtn.append(makeIcon('clock', 14), el('span', '', 'Coming Soon'));
+    actions.append(soonBtn);
+  } else {
+    const openLink = el('a', 'btn primary small open-cta');
+    openLink.href = lesson.url;
+    openLink.append(el('span', '', 'Open Lesson'), makeIcon('arrowRight', 15, 'btn-arrow'));
+    actions.append(openLink);
+  }
+
+  const infoBtn = el('button', 'icon-btn');
+  infoBtn.type = 'button';
+  infoBtn.title = 'Lesson details';
+  infoBtn.setAttribute('aria-label', `Details for ${lesson.title}`);
+  infoBtn.append(makeIcon('info', 16));
+  infoBtn.addEventListener('click', () => openModal(lesson.id, infoBtn));
+
+  const copyBtn = el('button', 'icon-btn');
+  copyBtn.type = 'button';
+  copyBtn.title = 'Copy direct link';
+  copyBtn.setAttribute('aria-label', `Copy link for ${lesson.title}`);
+  copyBtn.append(makeIcon('link', 16));
+  copyBtn.addEventListener('click', () => copyLessonLink(lesson, copyBtn));
+
+  const saveBtn = el('button', `icon-btn${isSaved ? ' saved' : ''}`);
+  saveBtn.type = 'button';
+  saveBtn.title = isSaved ? 'Remove bookmark' : 'Bookmark locally';
+  saveBtn.setAttribute('aria-label', `${isSaved ? 'Remove bookmark for' : 'Bookmark'} ${lesson.title}`);
+  saveBtn.setAttribute('aria-pressed', String(isSaved));
+  saveBtn.append(makeIcon(isSaved ? 'starFill' : 'star', 16));
+  saveBtn.addEventListener('click', () => toggleBookmark(lesson.id));
+
+  actions.append(infoBtn, copyBtn, saveBtn);
+  body.append(actions);
+  card.append(cover, body);
+  return card;
+}
+
+function buildCourseList(lessons) {
+  const wrap = el('div', 'course-list');
+
+  const head = el('div', 'list-row list-head');
+  head.append(
+    el('span', '', ''),
+    el('span', '', 'Lesson'),
+    el('span', 'list-col-level', 'Level'),
+    el('span', 'list-col-meta', 'Structure'),
+    el('span', 'list-col-status', 'Status'),
+    el('span', '', 'Actions')
+  );
+  wrap.append(head);
+
+  lessons.forEach(lesson => {
+    const school = getSchool(lesson.schoolId);
+    const isSaved = state.bookmarks.has(lesson.id);
+
+    const row = el('div', 'list-row');
+    applyAccentVars(row, lesson);
+
+    const ico = el('div', 'list-ico');
+    ico.append(makeVisualIcon(lesson, 20));
+
+    const titleWrap = el('div', 'list-title-wrap');
+    titleWrap.append(
+      el('strong', '', lesson.title),
+      el('small', '', `${lesson.unitCode ? lesson.unitCode + ' · ' : ''}${lesson.topic || ''}`)
+    );
+
+    const levelCell = el('div', 'list-cell list-col-level');
+    levelCell.append(el('b', '', lesson.level || ''), el('span', '', school ? school.shortName : ''));
+
+    const metaCell = el('div', 'list-cell list-col-meta');
+    metaCell.append(el('b', '', `${lesson.modules || 0} modules`), el('span', '', `${lesson.words || 0} words`));
+
+    const stWrap = el('div', 'list-col-status');
+    const st = el('span', `list-status ${lesson.status === 'soon' ? 'soon' : 'live'}`, lesson.status === 'soon' ? 'Soon' : 'Live');
+    stWrap.append(st);
+
+    const actions = el('div', 'list-actions');
+    const infoBtn = el('button', 'icon-btn');
+    infoBtn.type = 'button';
+    infoBtn.title = 'Lesson details';
+    infoBtn.setAttribute('aria-label', `Details for ${lesson.title}`);
+    infoBtn.append(makeIcon('info', 16));
+    infoBtn.addEventListener('click', () => openModal(lesson.id, infoBtn));
+
+    const copyBtn = el('button', 'icon-btn');
+    copyBtn.type = 'button';
+    copyBtn.title = 'Copy direct link';
+    copyBtn.setAttribute('aria-label', `Copy link for ${lesson.title}`);
+    copyBtn.append(makeIcon('link', 16));
+    copyBtn.addEventListener('click', () => copyLessonLink(lesson, copyBtn));
+
+    const saveBtn = el('button', `icon-btn${isSaved ? ' saved' : ''}`);
+    saveBtn.type = 'button';
+    saveBtn.title = isSaved ? 'Remove bookmark' : 'Bookmark locally';
+    saveBtn.setAttribute('aria-label', `Bookmark ${lesson.title}`);
+    saveBtn.setAttribute('aria-pressed', String(isSaved));
+    saveBtn.append(makeIcon(isSaved ? 'starFill' : 'star', 16));
+    saveBtn.addEventListener('click', () => toggleBookmark(lesson.id));
+
+    if (lesson.status === 'soon') {
+      const soonBtn = el('button', 'btn outline small open-cta', 'Soon');
+      soonBtn.type = 'button';
+      soonBtn.disabled = true;
+      actions.append(infoBtn, copyBtn, saveBtn, soonBtn);
+    } else {
+      const openLink = el('a', 'btn primary small open-cta');
+      openLink.href = lesson.url;
+      openLink.append(el('span', '', 'Open'), makeIcon('arrowRight', 14, 'btn-arrow'));
+      actions.append(infoBtn, copyBtn, saveBtn, openLink);
+    }
+
+    row.append(ico, titleWrap, levelCell, metaCell, stWrap, actions);
+    wrap.append(row);
+  });
+
+  return wrap;
+}
+
+function buildToolbar(baseLessons, showLevelPills) {
+  const bar = el('div', 'toolbar');
+
+  const left = el('div', 'pill-row');
+  if (showLevelPills) {
+    const levels = ['All', ...Array.from(new Set(baseLessons.map(l => l.level))).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))];
+    levels.forEach(lv => {
+      const cnt = lv === 'All' ? baseLessons.length : baseLessons.filter(l => l.level === lv).length;
+      const p = el('button', 'filter-pill');
+      p.type = 'button';
+      p.setAttribute('aria-pressed', String(state.level === lv));
+      p.append(el('span', '', lv === 'All' ? 'All Levels' : lv), el('span', 'pill-n', `(${cnt})`));
+      p.addEventListener('click', () => {
+        state.level = lv;
+        renderCurrentView();
+      });
+      left.append(p);
+    });
+  } else {
+    const shown = filterLessons(baseLessons).length;
+    left.append(el('span', 'num', `${shown} ${shown === 1 ? 'lesson' : 'lessons'} in this level`));
+  }
+
+  const right = el('div', 'toolbar-right');
+
+  const skillSel = el('select', 'select-sm');
+  skillSel.setAttribute('aria-label', 'Filter by skill');
+  const allSk = el('option', '', 'All skills');
+  allSk.value = 'All';
+  skillSel.append(allSk);
+  const availSkills = Array.from(new Set(baseLessons.flatMap(l => l.skills || []))).sort();
+  availSkills.forEach(sk => {
+    const opt = el('option', '', sk);
+    opt.value = sk;
+    skillSel.append(opt);
+  });
+  skillSel.value = availSkills.includes(state.skill) ? state.skill : 'All';
+  skillSel.addEventListener('change', e => {
+    state.skill = e.target.value;
+    renderCurrentView();
+  });
+
+  const hasSoon = baseLessons.some(l => l.status === 'soon');
+  if (hasSoon) {
+    const stSel = el('select', 'select-sm');
+    stSel.setAttribute('aria-label', 'Filter by status');
+    [['All', 'All status'], ['live', 'Live only'], ['soon', 'Coming soon']].forEach(([v, lbl]) => {
+      const o = el('option', '', lbl);
+      o.value = v;
+      stSel.append(o);
+    });
+    stSel.value = state.status;
+    stSel.addEventListener('change', e => {
+      state.status = e.target.value;
+      renderCurrentView();
+    });
+    right.append(stSel);
+  }
+
+  const sortSel = el('select', 'select-sm');
+  sortSel.setAttribute('aria-label', 'Sort lessons');
+  [['featured', 'Order: Unit'], ['level', 'Sort: Level'], ['title', 'Sort: A–Z']].forEach(([val, lbl]) => {
+    const o = el('option', '', lbl);
+    o.value = val;
+    sortSel.append(o);
+  });
+  sortSel.value = state.sort;
+  sortSel.addEventListener('change', e => {
+    state.sort = e.target.value;
+    renderCurrentView();
+  });
+
+  const vt = el('div', 'view-toggle');
+  vt.setAttribute('role', 'group');
+  vt.setAttribute('aria-label', 'View layout');
+  const gBtn = el('button', 'view-btn');
+  gBtn.type = 'button';
+  gBtn.setAttribute('aria-pressed', String(state.layout === 'grid'));
+  gBtn.append(makeIcon('grid', 14), el('span', '', 'Grid'));
+  gBtn.addEventListener('click', () => { state.layout = 'grid'; saveLayout('grid'); renderCurrentView(); });
+  const lBtn = el('button', 'view-btn');
+  lBtn.type = 'button';
+  lBtn.setAttribute('aria-pressed', String(state.layout === 'list'));
+  lBtn.append(makeIcon('list', 14), el('span', '', 'List'));
+  lBtn.addEventListener('click', () => { state.layout = 'list'; saveLayout('list'); renderCurrentView(); });
+  vt.append(gBtn, lBtn);
+
+  right.append(skillSel, sortSel, vt);
+  bar.append(left, right);
+  return bar;
+}
+
+function buildEmptyState(iconName, title, text, showReset, actionLabel, onAction) {
+  const box = el('div', 'empty');
+  const ico = el('div', 'empty-ico');
+  ico.append(makeIcon(iconName, 26));
+  box.append(ico, el('h3', '', title), el('p', '', text));
+  if (showReset) {
+    const btn = el('button', 'btn outline small', 'Clear filters');
+    btn.type = 'button';
+    btn.addEventListener('click', clearFilters);
+    box.append(btn);
+  } else if (actionLabel && onAction) {
+    const btn = el('button', 'btn primary small', actionLabel);
+    btn.type = 'button';
+    btn.addEventListener('click', onAction);
+    box.append(btn);
+  }
+  return box;
+}
+
+/* =========================================================================
+   VIEWS
+   ========================================================================= */
+
+function renderDashboard(root) {
+  const liveLessons = LESSONS.filter(l => l.status !== 'soon').sort((a, b) => (a.order || 99) - (b.order || 99));
+
+  // Hero Banner with Quick Jump Panel
+  const banner = el('section', 'banner anim-in');
+  const bLeft = el('div', 'banner-left');
+  const ey = el('span', 'banner-eyebrow');
+  ey.append(makeIcon('globe', 13), el('span', '', 'Open-Access Class Portal'));
+  bLeft.append(ey, el('h1', '', SITE_CONFIG.heroHeadline), el('p', '', SITE_CONFIG.heroDescription));
+  const bActions = el('div', 'banner-actions');
+  const allBtn = el('button', 'btn gold');
+  allBtn.type = 'button';
+  allBtn.append(el('span', '', 'Browse All Lessons'), makeIcon('arrowRight', 16, 'btn-arrow'));
+  allBtn.addEventListener('click', () => navigate('courses'));
+  const guideBtn = el('button', 'btn glass');
+  guideBtn.type = 'button';
+  guideBtn.append(makeIcon('compass', 15), el('span', '', 'How to Use'));
+  guideBtn.addEventListener('click', () => navigate('guide'));
+  bActions.append(allBtn, guideBtn);
+  bLeft.append(bActions);
+
+  const bQuick = el('div', 'banner-quick');
+  const bqHead = el('div', 'bq-head');
+  bqHead.append(el('span', '', 'Quick Jump'), el('span', 'bq-live', `${liveLessons.length} Live Now`));
+  bQuick.append(bqHead);
+  liveLessons.slice(0, 3).forEach(l => {
+    const sc = getSchool(l.schoolId);
+    const a = el('a', 'bq-link');
+    a.href = l.url;
+    const meta = el('div', 'bq-meta');
+    const bdg = el('div', 'bq-badge');
+    bdg.append(makeVisualIcon(l, 17));
+    const tx = el('div');
+    tx.style.minWidth = '0';
+    tx.append(el('div', 'bq-title', l.title), el('div', 'bq-sub', `${sc ? sc.shortName : ''} · ${l.level} · ${l.modules || 0} modules`));
+    meta.append(bdg, tx);
+    a.append(meta, makeIcon('arrowRight', 15));
+    bQuick.append(a);
+  });
+  banner.append(bLeft, bQuick);
+  root.append(banner);
+
+  // Instant search results when typing from Dashboard
+  if (state.query.trim()) {
+    const hits = filterLessons(LESSONS);
+    const head = el('div', 'sec-head');
+    const hl = el('div');
+    hl.append(el('h2', '', `Search results for “${state.query.trim()}”`), el('p', 'num', `${hits.length} ${hits.length === 1 ? 'lesson' : 'lessons'} matched across all spaces.`));
+    const clearBtn = el('button', 'link-btn', 'Clear search');
+    clearBtn.type = 'button';
+    clearBtn.addEventListener('click', clearFilters);
+    head.append(hl, clearBtn);
+    root.append(head);
+
+    if (!hits.length) {
+      root.append(buildEmptyState('search', 'No lessons matched your search', 'Try searching a different topic, level, or skill keyword.', true));
+    } else if (state.layout === 'list') {
+      root.append(buildCourseList(hits));
+    } else {
+      const grid = el('div', 'course-grid');
+      hits.forEach(l => grid.append(buildCourseCard(l)));
+      root.append(grid);
+    }
+    return;
+  }
+
+  // Stats Strip
+  const totalWords = liveLessons.reduce((s, l) => s + (Number(l.words) || 0), 0);
+  const totalModules = liveLessons.reduce((s, l) => s + (Number(l.modules) || 0), 0);
+  const dark = getTheme() === 'dark';
+
+  const stats = el('div', 'stats-grid anim-in');
+  [
+    ['school', dark ? 'rgba(20,155,147,.2)' : '#e1f4ef', dark ? '#74e0d8' : '#08615c', SCHOOLS.length, SCHOOLS.length === 1 ? 'Learning Space' : 'Learning Spaces'],
+    ['book', dark ? 'rgba(56,152,224,.2)' : '#e6f2fa', dark ? '#87c7f5' : '#165785', liveLessons.length, liveLessons.length === 1 ? 'Published Lesson' : 'Published Lessons'],
+    ['volume', dark ? 'rgba(245,190,79,.18)' : '#fff4d6', dark ? '#f6c453' : '#946205', `${totalWords}+`, 'Practice Words'],
+    ['puzzle', dark ? 'rgba(224,110,82,.2)' : '#fcebe7', dark ? '#f6a996' : '#9a3b24', totalModules, 'Interactive Modules']
+  ].forEach(([icoName, bg, fg, val, lbl]) => {
+    const c = el('div', 'stat-card');
+    const ic = el('div', 'stat-ico');
+    ic.style.background = bg;
+    ic.style.color = fg;
+    ic.append(makeIcon(icoName, 20));
+    const info = el('div');
+    info.append(el('div', 'stat-val', val), el('div', 'stat-lbl', lbl));
+    c.append(ic, info);
+    stats.append(c);
+  });
+  root.append(stats);
+
+  // School Spaces
+  const spHead = el('div', 'sec-head');
+  const spLeft = el('div');
+  spLeft.append(el('h2', '', 'Schools & Learning Spaces'), el('p', '', 'Select your school program to open its organized lesson library.'));
+  spHead.append(spLeft);
+  root.append(spHead);
+
+  const spGrid = el('div', 'school-grid');
+  SCHOOLS.forEach(s => spGrid.append(buildSchoolCard(s)));
+  root.append(spGrid);
+
+  // Published Lessons
+  const lsHead = el('div', 'sec-head');
+  const lsLeft = el('div');
+  lsLeft.append(el('h2', '', 'Published Lessons'), el('p', '', 'Jump directly into any unit, preview key details, or copy its shareable link.'));
+  const viewAll = el('button', 'link-btn');
+  viewAll.type = 'button';
+  viewAll.append(el('span', '', 'View all'), makeIcon('arrowRight', 14));
+  viewAll.addEventListener('click', () => navigate('courses'));
+  lsHead.append(lsLeft, viewAll);
+  root.append(lsHead);
+
+  const grid = el('div', 'course-grid');
+  LESSONS.slice().sort((a, b) => (a.order || 99) - (b.order || 99)).forEach(l => grid.append(buildCourseCard(l)));
+  root.append(grid);
+
+  // Quick Info Strip
+  const tips = el('div', 'info-strip');
+  [
+    ['lockOpen', 'Open & Simple', 'Anyone with the link can learn immediately. No accounts, passwords, or student grades are collected.'],
+    ['volume', 'Built-in Audio Support', 'Tap listen buttons inside lessons to hear clear English pronunciation in Chrome, Edge, or Safari.'],
+    ['bookmark', 'Private Local Bookmarks', 'Star favorite units to save quick shortcuts in Bookmarked — stored only in this browser.']
+  ].forEach(([icoName, head, txt]) => {
+    const t = el('div', 'info-tile');
+    const ic = el('div', 'info-ico');
+    ic.append(makeIcon(icoName, 18));
+    const tx = el('div');
+    tx.append(el('b', '', head), el('small', '', txt));
+    t.append(ic, tx);
+    tips.append(t);
+  });
+  root.append(tips);
+}
+
+function renderCatalogView(root, opts) {
+  const { title, kicker, description, iconKey, styleObj, baseLessons, showLevelPills, school } = opts;
+
+  const banner = el('section', 'space-banner anim-in');
+  applyAccentVars(banner, styleObj);
+
+  const left = el('div', 'space-banner-left');
+  const icoBox = el('div', 'space-icon');
+  icoBox.append(makeIcon(iconKey || 'book', 26));
+  const textBox = el('div');
+  textBox.append(el('div', 'space-kicker', kicker), el('h1', '', title), el('p', '', description));
+
+  if (school && school.levelsHint) {
+    const sc = el('div', 'space-chips');
+    sc.append(el('span', 'chip accent', school.levelsHint));
+    const liveCnt = baseLessons.filter(l => l.status !== 'soon').length;
+    sc.append(el('span', 'chip', liveCnt > 0 ? `${liveCnt} live ${liveCnt === 1 ? 'lesson' : 'lessons'}` : 'Coming soon'));
+    textBox.append(sc);
+  }
+  left.append(icoBox, textBox);
+
+  const right = el('div', 'space-actions');
+  const backBtn = el('button', 'btn outline small');
+  backBtn.type = 'button';
+  backBtn.append(makeIcon('arrowLeft', 14), el('span', '', 'Dashboard'));
+  backBtn.addEventListener('click', () => navigate('dashboard'));
+  right.append(backBtn);
+  if (school) {
+    const shareBtn = el('button', 'btn soft small');
+    shareBtn.type = 'button';
+    shareBtn.append(makeIcon('link', 14), el('span', '', 'Copy Space Link'));
+    shareBtn.addEventListener('click', () => copySpaceLink(school));
+    right.append(shareBtn);
+  }
+  banner.append(left, right);
+  root.append(banner);
+
+  if (state.view === 'saved') {
+    const note = el('div', 'soft-notice');
+    note.append(makeIcon('shield', 17), el('span', '', 'Bookmarks are stored locally in this browser only. No login, name, or personal data is sent anywhere.'));
+    root.append(note);
+  }
+
+  // Dedicated Coming Soon roadmap for empty school spaces (e.g., Elementary School)
+  if (state.view === 'school' && !baseLessons.length) {
+    const wrap = el('section', 'roadmap-wrap anim-in');
+    applyAccentVars(wrap, styleObj);
+    const rh = el('div', 'roadmap-head');
+    const rhl = el('div');
+    rhl.append(
+      el('h2', '', `Lessons for ${title} are on the way`),
+      el('p', '', 'Bookmark or copy this space link ahead of time. As soon as each unit is published, it will appear right here.')
+    );
+    const rhr = el('button', 'btn primary small');
+    rhr.type = 'button';
+    rhr.append(el('span', '', 'Explore All Lessons'), makeIcon('arrowRight', 14, 'btn-arrow'));
+    rhr.addEventListener('click', () => navigate('courses'));
+    rh.append(rhl, rhr);
+    wrap.append(rh);
+
+    if (school && Array.isArray(school.roadmap) && school.roadmap.length) {
+      const rg = el('div', 'roadmap-grid');
+      school.roadmap.forEach(item => {
+        const rc = el('div', 'roadmap-card');
+        const rt = el('div', 'rm-top');
+        const ri = el('div', 'rm-ico');
+        ri.append(makeIcon(item.iconKey || 'seed', 18));
+        rt.append(ri, el('span', 'rm-tag', 'Planned'));
+        rc.append(rt, el('h3', '', item.title), el('p', '', item.text));
+        rg.append(rc);
+      });
+      wrap.append(rg);
+    }
+    root.append(wrap);
+    return;
+  }
+
+  root.append(buildToolbar(baseLessons, showLevelPills));
+
+  const filtered = filterLessons(baseLessons);
+
+  const meta = el('div', 'results-meta');
+  const mText = el('span', 'num');
+  mText.append(el('span', '', 'Showing '), el('strong', '', filtered.length), el('span', '', ` of ${baseLessons.length} ${baseLessons.length === 1 ? 'lesson' : 'lessons'}`));
+  meta.append(mText);
+  if (hasActiveFilters()) {
+    const reset = el('button', 'link-btn', 'Reset filters');
+    reset.type = 'button';
+    reset.addEventListener('click', clearFilters);
+    meta.append(reset);
+  }
+  root.append(meta);
+
+  if (!filtered.length) {
+    if (state.view === 'saved' && !baseLessons.length) {
+      root.append(buildEmptyState('bookmark', 'No bookmarked lessons yet', 'Tap the star button on any lesson card to keep quick shortcuts saved on this device.', false, 'Browse All Lessons', () => navigate('courses')));
+    } else {
+      root.append(buildEmptyState('search', 'No lessons found', 'Try adjusting your search keyword, level, skill, or status filter.', true));
+    }
+    return;
+  }
+
+  if (state.layout === 'list') {
+    root.append(buildCourseList(filtered));
+  } else {
+    const grid = el('div', 'course-grid');
+    filtered.forEach(l => grid.append(buildCourseCard(l)));
+    root.append(grid);
+  }
+}
+
+function renderGuideView(root) {
+  const banner = el('section', 'space-banner anim-in');
+  applyAccentVars(banner, { color: '#0a7c76', colorSoft: '#e1f4ef', colorInk: '#08615c', colorInkDark: '#74e0d8' });
+  const left = el('div', 'space-banner-left');
+  const ic = el('div', 'space-icon');
+  ic.append(makeIcon('compass', 26));
+  const tx = el('div');
+  tx.append(
+    el('div', 'space-kicker', 'Quick Guide'),
+    el('h1', '', 'How to Use This Portal'),
+    el('p', '', 'Everything here is free, open access, and designed for smooth classroom use or independent review.')
+  );
+  left.append(ic, tx);
+  const backBtn = el('button', 'btn outline small');
+  backBtn.type = 'button';
+  backBtn.append(makeIcon('arrowLeft', 14), el('span', '', 'Dashboard'));
+  backBtn.addEventListener('click', () => navigate('dashboard'));
+  const acts = el('div', 'space-actions');
+  acts.append(backBtn);
+  banner.append(left, acts);
+  root.append(banner);
+
+  const grid = el('div', 'guide-grid');
+
+  const p1 = el('div', 'panel');
+  const ph1 = el('div', 'panel-head');
+  const pi1 = el('div', 'panel-ico');
+  pi1.append(makeIcon('users', 18));
+  ph1.append(pi1, el('h3', '', 'For Students'));
+  const ol1 = el('ol', 'step-list');
+  [
+    'Select your school program from the sidebar menu or the cards on the Dashboard.',
+    'Open the assigned lesson directly — no username, password, or download required.',
+    'Turn on device sound to use listen buttons and practice dialogue lines aloud.',
+    'Switch between Grid and List layout, or tap the star button to bookmark units locally.'
+  ].forEach((txt, i) => {
+    const li = el('li');
+    li.append(el('span', 'step-num', i + 1), el('span', '', txt));
+    ol1.append(li);
+  });
+  p1.append(ph1, ol1);
+
+  const p2 = el('div', 'panel');
+  const ph2 = el('div', 'panel-head');
+  const pi2 = el('div', 'panel-ico');
+  pi2.append(makeIcon('share', 18));
+  ph2.append(pi2, el('h3', '', 'For Classroom Use & Sharing'));
+  const ol2 = el('ol', 'step-list');
+  [
+    'Share a specific school space using URLs like #school/elementary or #school/junior-high.',
+    'Use the link button on any card (or inside Lesson Details) to paste units straight into class chat or Google Classroom.',
+    'Use the Sun/Moon toggle in the top bar for bright classroom projectors or dark low-light study.',
+    'Best speech and audio playback is supported in up-to-date Chrome, Edge, or Safari.'
+  ].forEach((txt, i) => {
+    const li = el('li');
+    li.append(el('span', 'step-num', i + 1), el('span', '', txt));
+    ol2.append(li);
+  });
+  p2.append(ph2, ol2);
+  grid.append(p1, p2);
+  root.append(grid);
+
+  const kbPanel = el('div', 'panel');
+  kbPanel.style.marginTop = '16px';
+  const kbh = el('div', 'panel-head');
+  const kbi = el('div', 'panel-ico');
+  kbi.append(makeIcon('keyboard', 18));
+  kbh.append(kbi, el('h3', '', 'Keyboard Shortcuts'));
+  const kbg = el('div', 'kbd-grid');
+  [
+    ['/', 'Focus search bar'],
+    ['Ctrl + K', 'Quick search anywhere'],
+    ['Esc', 'Close modal or clear search']
+  ].forEach(([key, desc]) => {
+    const it = el('div', 'kbd-item');
+    it.append(el('kbd', '', key), el('span', '', desc));
+    kbg.append(it);
+  });
+  kbPanel.append(kbh, kbg);
+  root.append(kbPanel);
+
+  const priv = el('div', 'privacy-note');
+  priv.append(
+    makeIcon('shield', 18),
+    (() => {
+      const sp = el('span');
+      sp.append(
+        el('strong', '', 'Open-Access Privacy Note: '),
+        el('span', '', 'This website is a static learning portal with no login system and no database. Bookmarks, layout, and theme preferences stay strictly inside your browser.')
+      );
+      return sp;
+    })()
+  );
+  root.append(priv);
+}
+
+function renderCurrentView() {
+  const root = $('mainContent');
+  root.replaceChildren();
+
+  if (state.view === 'dashboard') {
+    renderDashboard(root);
+    return;
+  }
+  if (state.view === 'guide') {
+    renderGuideView(root);
+    return;
+  }
+  if (state.view === 'school') {
+    const school = getSchool(state.schoolId);
+    if (!school) { navigate('dashboard'); return; }
+    renderCatalogView(root, {
+      title: school.name,
+      kicker: school.type || 'Learning Space',
+      description: school.description,
+      iconKey: school.iconKey || 'school',
+      styleObj: school,
+      baseLessons: LESSONS.filter(l => l.schoolId === school.id),
+      showLevelPills: true,
+      school
+    });
+    return;
+  }
+  if (state.view === 'level') {
+    renderCatalogView(root, {
+      title: `${state.level} Lessons`,
+      kicker: 'Browse by Level',
+      description: `All published interactive English lessons for ${state.level}.`,
+      iconKey: 'book',
+      styleObj: { color: '#1d6a9f', colorSoft: '#e6f2fa', colorInk: '#165785', colorInkDark: '#87c7f5' },
+      baseLessons: LESSONS.filter(l => l.level === state.level),
+      showLevelPills: false,
+      school: null
+    });
+    return;
+  }
+  if (state.view === 'saved') {
+    renderCatalogView(root, {
+      title: 'Bookmarked Lessons',
+      kicker: 'Quick Access',
+      description: 'Units you starred on this device for fast review.',
+      iconKey: 'bookmark',
+      styleObj: { color: '#b3740e', colorSoft: '#fff4d6', colorInk: '#875705', colorInkDark: '#f6c453' },
+      baseLessons: LESSONS.filter(l => state.bookmarks.has(l.id)),
+      showLevelPills: true,
+      school: null
+    });
+    return;
+  }
+
+  renderCatalogView(root, {
+    title: 'All Lessons',
+    kicker: 'Complete Library',
+    description: 'Browse every open-access English unit across all schools, levels, and skills.',
+    iconKey: 'layers',
+    styleObj: { color: '#0a7c76', colorSoft: '#e1f4ef', colorInk: '#08615c', colorInkDark: '#74e0d8' },
+    baseLessons: LESSONS,
+    showLevelPills: true,
+    school: null
+  });
+}
+
+/* =========================================================================
+   LESSON DETAILS MODAL
+   ========================================================================= */
+
+function syncModalBookmarkBtn(lessonId) {
+  const isSaved = state.bookmarks.has(lessonId);
+  const b = $('modalBookmark');
+  b.replaceChildren(makeIcon(isSaved ? 'starFill' : 'star', 15), el('span', '', isSaved ? 'Bookmarked' : 'Bookmark'));
+  b.setAttribute('aria-pressed', String(isSaved));
+}
+
+function openModal(lessonId, triggerEl) {
+  const lesson = LESSONS.find(l => l.id === lessonId);
+  if (!lesson) return;
+  const school = getSchool(lesson.schoolId);
+  state.modalLessonId = lessonId;
+  state.lastTrigger = triggerEl || document.activeElement;
+
+  const cover = $('modalCover');
+  applyAccentVars(cover, lesson);
+
+  $('modalUnitCode').textContent = `${lesson.unitCode || lesson.level}${lesson.topic ? ' · ' + lesson.topic : ''}`;
+  $('modalTitle').textContent = lesson.title;
+  $('modalSchool').textContent = `${school ? school.name : 'Open Access'} · ${lesson.level}`;
+  $('modalDesc').textContent = lesson.description;
+
+  const facts = $('modalFacts');
+  facts.replaceChildren();
+  [
+    [lesson.modules || 0, 'Modules'],
+    [lesson.words || 0, 'Words'],
+    [lesson.status === 'soon' ? 'Soon' : 'Free', 'No Login']
+  ].forEach(([v, lbl]) => {
+    const f = el('div', 'fact');
+    f.append(el('b', '', v), el('small', '', lbl));
+    facts.append(f);
+  });
+
+  const hlWrap = $('modalHighlightsWrap');
+  const hlList = $('modalHighlights');
+  hlList.replaceChildren();
+  if (Array.isArray(lesson.highlights) && lesson.highlights.length) {
+    lesson.highlights.forEach(item => {
+      const li = el('li');
+      li.append(makeIcon('check', 15), el('span', '', item));
+      hlList.append(li);
+    });
+    hlWrap.classList.remove('hidden');
+  } else {
+    hlWrap.classList.add('hidden');
+  }
+
+  const skills = $('modalSkills');
+  skills.replaceChildren();
+  (lesson.skills || []).forEach(sk => skills.append(el('span', 'chip', sk)));
+
+  $('modalUrlText').textContent = resolveFullUrl(lesson.url);
+
+  syncModalBookmarkBtn(lessonId);
+
+  const openLink = $('modalOpen');
+  applyAccentVars(openLink, lesson);
+  if (lesson.status === 'soon') {
+    openLink.href = '#';
+    openLink.replaceChildren(makeIcon('clock', 15), el('span', '', 'Coming Soon'));
+    openLink.setAttribute('aria-disabled', 'true');
+    openLink.style.pointerEvents = 'none';
+    openLink.style.opacity = '.55';
+  } else {
+    openLink.href = lesson.url;
+    openLink.replaceChildren(el('span', '', 'Open Lesson'), makeIcon('arrowRight', 15, 'btn-arrow'));
+    openLink.removeAttribute('aria-disabled');
+    openLink.style.pointerEvents = '';
+    openLink.style.opacity = '';
+  }
+
+  $('modalBackdrop').classList.add('open');
+  $('modalClose').focus();
+}
+
+function closeModal() {
+  state.modalLessonId = null;
+  $('modalBackdrop').classList.remove('open');
+  if (state.lastTrigger && typeof state.lastTrigger.focus === 'function') {
+    state.lastTrigger.focus();
+  }
+  state.lastTrigger = null;
+}
+
+/* =========================================================================
+   INIT & EVENT LISTENERS
+   ========================================================================= */
+
+// Hydrate static chrome icons & config
+$('sbLogoMark').append(makeIcon('logo', 21));
+$('sbClose').append(makeIcon('x', 18));
+$('menuBtn').append(makeIcon('menu', 19));
+$('searchIco').append(makeIcon('search', 16));
+$('searchClear').append(makeIcon('x', 13));
+$('sharePortalBtn').append(makeIcon('share', 16));
+$('accessChip').append(makeIcon('globe', 14), el('span', '', 'Open Access'));
+$('modalClose').append(makeIcon('x', 18));
+$('modalCopy').append(makeIcon('link', 15), el('span', '', 'Copy link'));
+
+document.querySelectorAll('[data-icon]').forEach(slot => {
+  slot.append(makeIcon(slot.dataset.icon, 16));
+});
+
+$('siteTitle').textContent = SITE_CONFIG.title;
+$('siteSubtitle').textContent = SITE_CONFIG.subtitle;
+$('sbAuthor').textContent = SITE_CONFIG.author;
+$('sbRole').textContent = SITE_CONFIG.role;
+$('ftAuthor').textContent = SITE_CONFIG.author;
+$('ftRole').textContent = SITE_CONFIG.role;
+
+syncThemeBtn();
+
+document.querySelectorAll('.sb-item[data-nav]').forEach(btn => {
+  btn.addEventListener('click', () => navigate(btn.dataset.nav));
+});
+
+$('brandLink').addEventListener('click', e => {
+  e.preventDefault();
+  navigate('dashboard');
+});
+
+$('menuBtn').addEventListener('click', openSidebar);
+$('sbClose').addEventListener('click', closeSidebar);
+$('sbBackdrop').addEventListener('click', closeSidebar);
+$('themeToggle').addEventListener('click', toggleTheme);
+$('sharePortalBtn').addEventListener('click', () => copyPortalLink($('sharePortalBtn')));
+
+$('globalSearch').addEventListener('input', e => {
+  state.query = e.target.value;
+  syncSearchUI();
+  renderCurrentView();
+});
+
+$('searchClear').addEventListener('click', () => {
+  $('globalSearch').value = '';
+  state.query = '';
+  syncSearchUI();
+  renderCurrentView();
+  $('globalSearch').focus();
+});
+
+$('modalClose').addEventListener('click', closeModal);
+$('modalBackdrop').addEventListener('click', e => {
+  if (e.target === $('modalBackdrop')) closeModal();
+});
+$('modalBookmark').addEventListener('click', () => {
+  if (state.modalLessonId) toggleBookmark(state.modalLessonId);
+});
+$('modalCopy').addEventListener('click', () => {
+  const lesson = LESSONS.find(l => l.id === state.modalLessonId);
+  if (lesson) copyLessonLink(lesson);
+});
+$('modalUrlCopy').addEventListener('click', () => {
+  const lesson = LESSONS.find(l => l.id === state.modalLessonId);
+  if (lesson) copyLessonLink(lesson);
+});
+
+document.addEventListener('keydown', e => {
+  const modalOpen = $('modalBackdrop').classList.contains('open');
+
+  // Basic Tab focus trap inside modal
+  if (modalOpen && e.key === 'Tab') {
+    const focusables = $('modalBackdrop').querySelectorAll('a[href]:not([aria-disabled="true"]), button:not([disabled])');
+    if (focusables.length) {
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+    return;
+  }
+
+  if (e.key === 'Escape') {
+    if (modalOpen) closeModal();
+    else if ($('sidebar').classList.contains('open')) closeSidebar();
+    else if ($('globalSearch').value) {
+      $('globalSearch').value = '';
+      state.query = '';
+      syncSearchUI();
+      renderCurrentView();
+    }
+    return;
+  }
+
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+    e.preventDefault();
+    $('globalSearch').focus();
+    $('globalSearch').select();
+    return;
+  }
+
+  if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) {
+    e.preventDefault();
+    $('globalSearch').focus();
+  }
+});
+
+window.addEventListener('hashchange', () => {
+  const pendingLesson = applyHash();
+  renderSidebar();
+  renderBreadcrumbs();
+  renderCurrentView();
+  if (pendingLesson) openModal(pendingLesson);
+});
+
+const initialLesson = applyHash();
+renderSidebar();
+renderBreadcrumbs();
+renderCurrentView();
+syncSearchUI();
+if (initialLesson) openModal(initialLesson);
+</script>
+</body>
+</html>
