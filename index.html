@@ -1296,7 +1296,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{
     <div class="modal-body">
       <p id="modalDesc"></p>
       <div class="modal-facts" id="modalFacts"></div>
-      <div style="font-size:12px;font-weight:800;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px">Skills Practiced</div>
+      <div id="modalSkillsLabel" style="font-size:12px;font-weight:800;color:var(--ink-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px">Skills Practiced</div>
       <div class="chip-row" id="modalSkills"></div>
     </div>
     <div class="modal-foot">
@@ -1371,13 +1371,33 @@ const LESSONS = [
     modules: 8,
     words: 36,
     skills: ['Vocabulary', 'Grammar', 'Speaking', 'Games'],
-    url: './tidy-space-lab/',
+    url: './junior-high/Tidy_Space_Environment_Grade7.html',
     accent: '#0a7c76',
     accentDark: '#0c4e50',
     accentSoft: '#e1f4ef',
     status: 'live',
     badge: 'Live',
     order: 1
+  },
+  {
+    id: 'sewing-clothes-recycling',
+    unitCode: 'G7 · Lesson',
+    title: 'RE:THREAD LAB',
+    schoolId: 'junior-high',
+    level: 'Grade 7',
+    topic: 'Sewing & Recycling Clothes',
+    description: 'Learn 28 sewing and eco-fashion words with audio, order repair steps, make green choices, design upcycled items, role-play, and print an eco pledge.',
+    icon: '🧵',
+    modules: 8,
+    words: 28,
+    skills: ['Vocabulary', 'Grammar', 'Speaking', 'Games'],
+    url: './junior-high/Sewing_Clothes_Recycling_Grade7.html',
+    accent: '#327e68',
+    accentDark: '#183841',
+    accentSoft: '#e4f5eb',
+    status: 'live',
+    badge: 'New',
+    order: 2
   },
   {
     id: 'family-connect',
@@ -1391,13 +1411,33 @@ const LESSONS = [
     modules: 8,
     words: 36,
     skills: ['Vocabulary', 'Listening', 'Grammar', 'Speaking'],
-    url: './family-connect.html',
+    url: './junior-high/family-connect_Grade8.html',
     accent: '#d96b4e',
     accentDark: '#9e3e28',
     accentSoft: '#fcece7',
     status: 'live',
     badge: 'Live',
-    order: 2
+    order: 3
+  },
+  {
+    id: 'clothes-grade8',
+    unitCode: 'G8 · Lesson',
+    title: 'STYLE LAB',
+    schoolId: 'junior-high',
+    level: 'Grade 8',
+    topic: 'Clothes & What We Wear',
+    description: 'Learn 36 clothing words with audio, play Listen & Find, practice wear/wearing/wore, build outfits, role-play shopping, and print a style profile.',
+    icon: '🧥',
+    modules: 8,
+    words: 36,
+    skills: ['Vocabulary', 'Listening', 'Grammar', 'Speaking', 'Games'],
+    url: './junior-high/Clothes_Grade8.html',
+    accent: '#165a6e',
+    accentDark: '#152b3b',
+    accentSoft: '#e2f0f3',
+    status: 'live',
+    badge: 'New',
+    order: 4
   },
   {
     id: 'new-year-sparkle',
@@ -1417,7 +1457,7 @@ const LESSONS = [
     accentSoft: '#e6f3ff',
     status: 'live',
     badge: 'New',
-    order: 3
+    order: 5
   },
   {
     id: 'thanksgiving-time',
@@ -1437,7 +1477,7 @@ const LESSONS = [
     accentSoft: '#e6f4e7',
     status: 'live',
     badge: 'New',
-    order: 4
+    order: 6
   }
 ];
 
@@ -1858,7 +1898,7 @@ function buildCourseCard(lesson) {
   if (lesson.modules) chips.append(el('span', 'chip', `${lesson.modules} modules`));
   if (lesson.words) chips.append(el('span', 'chip', `${lesson.words} words`));
   (lesson.skills || []).slice(0, 2).forEach(sk => chips.append(el('span', 'chip', sk)));
-  body.append(chips);
+  if (chips.childNodes.length) body.append(chips);
 
   // Actions
   const actions = el('div', 'course-actions');
@@ -1935,8 +1975,8 @@ function buildCourseList(lessons) {
 
     const metaCell = el('div', 'list-cell list-col-meta');
     metaCell.append(
-      el('b', '', `${lesson.modules || 0} modules`),
-      el('span', '', `${lesson.words || 0} words`)
+      el('b', '', lesson.modules ? `${lesson.modules} modules` : 'Interactive'),
+      el('span', '', lesson.words ? `${lesson.words} words` : 'Open lesson')
     );
 
     const actions = el('div', 'list-actions');
@@ -2387,19 +2427,23 @@ function openModal(lessonId) {
 
   const facts = $('modalFacts');
   facts.replaceChildren();
-  [
-    [lesson.modules || 0, 'Modules'],
-    [lesson.words || 0, 'Words'],
-    [lesson.status === 'soon' ? 'Soon' : 'Free', 'Access']
-  ].forEach(([v, lbl]) => {
+  const factItems = [];
+  if (lesson.modules) factItems.push([lesson.modules, 'Modules']);
+  if (lesson.words) factItems.push([lesson.words, 'Words']);
+  factItems.push([lesson.status === 'soon' ? 'Soon' : 'Free', 'Access']);
+  facts.style.gridTemplateColumns = `repeat(${factItems.length}, 1fr)`;
+  factItems.forEach(([v, lbl]) => {
     const f = el('div', 'fact');
     f.append(el('b', '', v), el('small', '', lbl));
     facts.append(f);
   });
 
+  const skillsList = lesson.skills || [];
   const skills = $('modalSkills');
   skills.replaceChildren();
-  (lesson.skills || []).forEach(sk => skills.append(el('span', 'chip', sk)));
+  $('modalSkillsLabel').classList.toggle('hidden', !skillsList.length);
+  skills.classList.toggle('hidden', !skillsList.length);
+  skillsList.forEach(sk => skills.append(el('span', 'chip', sk)));
 
   syncModalBookmarkBtn(lessonId);
 
